@@ -1,5 +1,12 @@
-<!DOCTYPE html>
+	<!DOCTYPE html>
 <html lang="en" dir="ltr">
+<style>
+  html, body {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+</style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +20,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/room-empty.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 
   <meta property="og:type" content="website">
@@ -80,6 +86,7 @@
   </script>
 </head>
 <body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -89,7 +96,7 @@
         <span class="announcement-dot" aria-hidden="true"></span>
         <span data-i18n="announcement_text"><strong>Flat 5,000 EGP</strong> delivery &amp; professional installation across Cairo &amp; Giza.</span>
         <span class="desktop-only" aria-hidden="true">•</span>
-        <a href="#delivery" class="announcement-link" data-i18n="announcement_link">See the delivery promise</a>
+        <a href="Index.html#delivery" class="announcement-link" data-i18n="announcement_link">See the delivery promise</a>
       </div>
     </div>
     <div class="container header-inner">
@@ -100,7 +107,7 @@
         <a href="#top" class="brand-lockup" aria-label="Nalam home">
           <img src="assets/logo.png" alt="Nalam — Kitchen &amp; Dressing Room" class="brand-logo" width="433" height="220">
           <span class="brand-divider" aria-hidden="true"></span>
-          <span class="brand-slogan">Your Zone Is Glam.</span>
+          <img src="assets/Slogan.png" alt="Your Zone Is Glam" class="brand-slogan-img">
         </a>
       </div>
 
@@ -110,23 +117,44 @@
           <li><a href="#stages" data-nav="stages" data-i18n="nav_stages">Our Stages</a></li>
           <li><a href="#catalogue" data-nav="catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
           <li><a href="#materials" data-nav="materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
-          <li><a href="#contact" data-nav="contact" data-i18n="nav_contact">Contact Us</a></li>
+          <li><a href="contact.html" data-nav="contact" data-i18n="nav_contact">Contact Us</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn" data-open-wishlist aria-label="Open wishlist">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
-          <span class="badge-count" data-wish-badge>0</span>
-        </button>
-        <button type="button" class="icon-btn" data-open-cart aria-label="Open shopping cart">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<button type="button" class="icon-btn header-wishlist-btn" data-open-wishlist aria-label="Open wishlist">
+  <span class="headerwish" aria-hidden="true">
+    <svg class="icon Icon-wish" width="16" height="16" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+  </span>
+  <span class="badge-count" data-wish-badge>0</span>
+</button>
+<button type="button" class="icon-btn header-shop-btn" data-open-cart aria-label="Open shopping cart">
+          <span class="headershop" aria-hidden="true">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </span>
           <span class="badge-count" data-cart-badge>0</span>
         </button>
-        <button type="button" class="icon-btn" data-open-auth aria-label="Open account">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-          <span class="icon-btn-label" data-account-label>Sign In</span>
-        </button>
+        <div class="header-account-wrap" data-account-wrap>
+          <button type="button" class="icon-btn header-auth-btn" data-open-auth aria-label="Open account" aria-expanded="false">
+            <span class="header-avatar" data-account-avatar aria-hidden="true">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </span>
+            <span class="icon-btn-label" data-account-label>Sign In</span>
+          </button>
+
+          <div class="account-dropdown" id="accountDropdown" role="menu" hidden>
+            <button type="button" class="account-dropdown-item" data-account-nav="hub" role="menuitem">
+              Account Hub
+            </button>
+            <button type="button" class="account-dropdown-item" data-account-nav="orders" role="menuitem">
+              My Orders & Payments
+            </button>
+            <div class="account-dropdown-divider"></div>
+            <button type="button" class="account-dropdown-item is-danger" data-account-logout role="menuitem">
+              Sign Out
+            </button>
+          </div>
+        </div>
         <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
           <span data-i18n="lang_btn">عربي</span>
         </button>
@@ -148,7 +176,7 @@
         <li><a href="#catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
         <li><a href="#materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
         <li><a href="#delivery" data-i18n="nav_delivery">Delivery Promise</a></li>
-        <li><a href="#contact" data-i18n="nav_contact">Contact Us</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
       </ul>
     </nav>
     <div class="mobile-drawer-actions">
@@ -168,17 +196,55 @@
 
   <main id="main">
 
-    <section id="showcase" class="hero-scroll-track" aria-label="Nalam kitchen design journey">
+   <section id="showcase" class="hero-scroll-track" aria-label="Nalam kitchen design journey">
       <div class="hero-sticky">
         <div class="hero-shell">
           <div class="hero-grid">
+            <div class="hero-media">
+              <div class="room-stage-frame" id="roomStageFrame">
+                <img src="assets/Show Case 1.png" alt="Empty architectural room before a Nalam kitchen installation" class="room-layer base-layer" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high">
+                <img src="assets/Show Case 2.png" alt="Nalam kitchen stage one with base cabinets installed" class="room-layer" data-stage="1" width="1280" height="720" loading="eager" decoding="async">
+                <img src="assets/Show Case 3.png" alt="Nalam kitchen stage two with full-height cabinetry" class="room-layer" data-stage="2" width="1280" height="720" loading="eager" decoding="async">
+                <img src="assets/Show Case 4.png" alt="Nalam kitchen stage three with upper cabinets" class="room-layer" data-stage="3" width="1280" height="720" loading="eager" decoding="async">
+                <img src="assets/Show Case 5.png" alt="Nalam kitchen stage four with appliances fitted" class="room-layer" data-stage="4" width="1280" height="720" loading="eager" decoding="async">
+                <img src="assets/Show Case 6.png" alt="Completed luxury Nalam kitchen with sage cabinetry and marble island" class="room-layer" data-stage="5" width="1280" height="720" loading="eager" decoding="async">
+                <span class="stage-badge" data-i18n="stage_live">3D build live</span>
+                <span class="stage-caption-kicker" data-i18n="hero_scroll_cue">Scroll to assemble the kitchen</span>
+                <span class="stage-location" data-i18n="stage_location">New Cairo</span>
+                <div class="stage-caption">
+                  <div>
+                    <span class="stage-caption-title" id="stageCaptionTitle">The empty canvas</span>
+                  </div>
+                  <span class="stage-counter" id="stageCounter">01 / 06</span>
+                </div>
+                <div class="stage-progress" aria-hidden="true"><div class="stage-progress-fill" id="stageProgressFill"></div></div>
+              </div>
+              <div class="hero-stage-dots" id="heroStageDots" aria-label="Jump to a build stage">
+                <button type="button" class="stage-dot active" data-stage-dot="0" aria-label="Go to stage 1"></button>
+                <button type="button" class="stage-dot" data-stage-dot="1" aria-label="Go to stage 2"></button>
+                <button type="button" class="stage-dot" data-stage-dot="2" aria-label="Go to stage 3"></button>
+                <button type="button" class="stage-dot" data-stage-dot="3" aria-label="Go to stage 4"></button>
+                <button type="button" class="stage-dot" data-stage-dot="4" aria-label="Go to stage 5"></button>
+                <button type="button" class="stage-dot" data-stage-dot="5" aria-label="Go to stage 6"></button>
+              </div>
+            </div>
+
             <div class="hero-copy">
-              <div class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">NEW CAIRO ARCHITECTURAL SHOWROOM</div>
-              <h1 class="hero-title">
-                <span data-i18n="hero_title_1">Watch Space</span>
-                <em data-i18n="hero_title_em">Come Alive</em>
-              </h1>
-              <p class="hero-lead" data-i18n="hero_lead">From an empty shell to a kitchen you never want to leave. Scroll through the six stages of a Nalam build, then step into the catalogue.</p>
+              <div class="hero-copy-left">
+                <div class="eyebrow hero-eyebrow" data-i18n="hero_eyebrow">NEW CAIRO ARCHITECTURAL SHOWROOM</div>
+                <h1 class="hero-title">
+                  <span data-i18n="hero_title_1">Watch Space</span>
+                  <em data-i18n="hero_title_em">Come Alive</em>
+                </h1>
+                <p class="hero-lead" data-i18n="hero_lead">From an empty shell to a kitchen you never want to leave. Scroll through the six stages of a Nalam build, then step into the catalogue.</p>
+                <div class="hero-actions">
+                  <a href="#catalogue" class="btn btn-primary">
+                    <span data-i18n="hero_cta_cat">Explore the catalogue</span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                  <a href="contact.html" class="btn btn-outline" data-i18n="hero_cta_book">Book a showroom visit</a>
+                </div>
+              </div>
 
               <div class="hero-chapters" id="heroChapters">
                 <article class="hero-chapter active" data-chapter="0">
@@ -224,84 +290,7 @@
                   </div>
                 </article>
               </div>
-
-              <div class="hero-actions">
-                <a href="#catalogue" class="btn btn-primary">
-                  <span data-i18n="hero_cta_cat">Explore the catalogue</span>
-                  <span class="arrow" aria-hidden="true">→</span>
-                </a>
-                <a href="#contact" class="btn btn-outline" data-i18n="hero_cta_book">Book a showroom visit</a>
-              </div>
-
-              <div class="trust-chips">
-                <span class="trust-chip" data-i18n="hero_chip_1">5-year warranty</span>
-                <span class="trust-chip" data-i18n="hero_chip_2">Flat 5,000 EGP delivery</span>
-                <span class="trust-chip" data-i18n="hero_chip_3">InstaPay &amp; mobile wallet</span>
-              </div>
             </div>
-
-            <div class="hero-media">
-              <div class="room-stage-frame" id="roomStageFrame">
-                <img src="assets/Show Case 1.png" alt="Empty architectural room before a Nalam kitchen installation" class="room-layer base-layer" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high">
-                <img src="assets/Show Case 2.png" alt="Nalam kitchen stage one with base cabinets installed" class="room-layer" data-stage="1" width="1280" height="720" loading="eager" decoding="async">
-                <img src="assets/Show Case 3.png" alt="Nalam kitchen stage two with full-height cabinetry" class="room-layer" data-stage="2" width="1280" height="720" loading="eager" decoding="async">
-                <img src="assets/Show Case 4.png" alt="Nalam kitchen stage three with upper cabinets" class="room-layer" data-stage="3" width="1280" height="720" loading="eager" decoding="async">
-                <img src="assets/Show Case 5.png" alt="Nalam kitchen stage four with appliances fitted" class="room-layer" data-stage="4" width="1280" height="720" loading="eager" decoding="async">
-                <img src="assets/Show Case 6.png" alt="Completed luxury Nalam kitchen with sage cabinetry and marble island" class="room-layer" data-stage="5" width="1280" height="720" loading="eager" decoding="async">
-                <span class="stage-badge" data-i18n="stage_live">3D build live</span>
-                <span class="stage-location" data-i18n="stage_location">New Cairo</span>
-                <div class="stage-caption">
-                  <div>
-                    <span class="stage-caption-kicker" data-i18n="stage_caption_kicker">THE NALAM BUILD</span>
-                    <span class="stage-caption-title" id="stageCaptionTitle">The empty canvas</span>
-                  </div>
-                  <span class="stage-counter" id="stageCounter">01 / 06</span>
-                </div>
-                <div class="stage-progress" aria-hidden="true"><div class="stage-progress-fill" id="stageProgressFill"></div></div>
-              </div>
-              <div class="hero-stage-dots" id="heroStageDots" aria-label="Jump to a build stage">
-                <button type="button" class="stage-dot active" data-stage-dot="0" aria-label="Go to stage 1"></button>
-                <button type="button" class="stage-dot" data-stage-dot="1" aria-label="Go to stage 2"></button>
-                <button type="button" class="stage-dot" data-stage-dot="2" aria-label="Go to stage 3"></button>
-                <button type="button" class="stage-dot" data-stage-dot="3" aria-label="Go to stage 4"></button>
-                <button type="button" class="stage-dot" data-stage-dot="4" aria-label="Go to stage 5"></button>
-                <button type="button" class="stage-dot" data-stage-dot="5" aria-label="Go to stage 6"></button>
-              </div>
-            </div>
-          </div>
-          <div class="hero-scroll-cue"><span data-i18n="hero_scroll_cue">Scroll to assemble the kitchen</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="trust-strip" aria-label="Nalam service promises">
-      <div class="container trust-strip-inner">
-        <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">5</div>
-          <div class="trust-copy">
-            <strong data-i18n="trust_1_title">5-Year Warranty</strong>
-            <span data-i18n="trust_1_sub">Full structural &amp; hardware cover</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">₤</div>
-          <div class="trust-copy">
-            <strong data-i18n="trust_2_title">Flat 5,000 EGP Delivery</strong>
-            <span data-i18n="trust_2_sub">Cairo &amp; Giza, installation included</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">◇</div>
-          <div class="trust-copy">
-            <strong data-i18n="trust_3_title">InstaPay &amp; Mobile Wallet</strong>
-            <span data-i18n="trust_3_sub">Simple, card-free payment</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-icon" aria-hidden="true">3D</div>
-          <div class="trust-copy">
-            <strong data-i18n="trust_4_title">Custom 3D Design</strong>
-            <span data-i18n="trust_4_sub">See it before we build it</span>
           </div>
         </div>
       </div>
@@ -309,7 +298,7 @@
 
     <section class="process-section section-pad" id="stages">
       <div class="container">
-        <div class="section-header reveal">
+        <div class="section-header journey-reveal journey-heading">
           <div class="eyebrow" data-i18n="process_eyebrow">THE NALAM JOURNEY</div>
           <h2 class="section-title" data-i18n="process_title">From first sketch to <em>final reveal.</em></h2>
           <p class="section-lead" data-i18n="process_lead">Every commission follows the same quiet discipline: listen closely, draw precisely, build honestly and install with care. Scroll to follow a project through our workshop and into the room.</p>
@@ -317,14 +306,14 @@
 
         <div class="process-carousel" id="processCarousel" role="region" aria-label="Our stages">
           <article class="process-slide">
-            <div class="process-slide-media">
-              <img src="assets/stage 1.jpg" alt="Nalam 3D modelling and kitchen layout design" width="1024" height="1024" loading="lazy" decoding="async">
+            <div class="process-slide-media journey-reveal journey-media">
+              <img src="assets/stage 1.jpg" alt="Nalam 3D modelling and kitchen layout design" width="1024" height="1535" loading="lazy" decoding="async">
             </div>
             <div class="process-step">
-              <div class="step-number" data-i18n="process_step_1_num">STEP 01 — 3D DESIGN</div>
-              <h3 data-i18n="process_step_1_title">Designing spaces, creating possibilities.</h3>
-              <p data-i18n="process_step_1_desc">Every Nalam project starts in 3D. We model your room with realistic visuals so you see the joinery, lighting and storage before anything is cut — and plan with confidence.</p>
-              <div class="step-tags">
+              <div class="step-number journey-reveal journey-heading" data-i18n="process_step_1_num">STEP 01 — 3D DESIGN</div>
+              <h3 class="journey-reveal journey-heading" data-i18n="process_step_1_title">Designing spaces, creating possibilities.</h3>
+              <p class="journey-reveal journey-text" data-i18n="process_step_1_desc">Every Nalam project starts in 3D. We model your room with realistic visuals so you see the joinery, lighting and storage before anything is cut — and plan with confidence.</p>
+              <div class="step-tags journey-reveal journey-text">
                 <span class="step-tag" data-i18n="process_tag_1a">Precise design</span>
                 <span class="step-tag" data-i18n="process_tag_1b">Realistic visuals</span>
                 <span class="step-tag" data-i18n="process_tag_1c">Better planning</span>
@@ -332,14 +321,14 @@
             </div>
           </article>
           <article class="process-slide">
-            <div class="process-slide-media">
-              <img src="assets/stage 2.jpg" alt="Nalam pre-finishing stage with carefully shaped cabinetry" width="1280" height="960" loading="lazy" decoding="async">
+            <div class="process-slide-media journey-reveal journey-media">
+              <img src="assets/stage 2.jpg" alt="Nalam pre-finishing stage with carefully shaped cabinetry" width="1024" height="1535" loading="lazy" decoding="async">
             </div>
             <div class="process-step">
-              <div class="step-number" data-i18n="process_step_3_num">STEP 02 — PRE-FINISHING</div>
-              <h3 data-i18n="process_step_3_title">From raw materials to careful shaping.</h3>
-              <p data-i18n="process_step_3_desc">This is where quality takes form. Every unit is cut, edged and finished by hand in our workshop, then dry-fitted and checked before it leaves the bench — so what you see is what you get.</p>
-              <div class="step-tags">
+              <div class="step-number journey-reveal journey-heading" data-i18n="process_step_3_num">STEP 02 — PRE-FINISHING</div>
+              <h3 class="journey-reveal journey-heading" data-i18n="process_step_3_title">From raw materials to careful shaping.</h3>
+              <p class="journey-reveal journey-text" data-i18n="process_step_3_desc">This is where quality takes form. Every unit is cut, edged and finished by hand in our workshop, then dry-fitted and checked before it leaves the bench — so what you see is what you get.</p>
+              <div class="step-tags journey-reveal journey-text">
                 <span class="step-tag" data-i18n="process_tag_3a">Quality in every detail</span>
                 <span class="step-tag" data-i18n="process_tag_3b">Perfect finishing</span>
                 <span class="step-tag" data-i18n="process_tag_3c">What you see is what you get</span>
@@ -347,14 +336,14 @@
             </div>
           </article>
           <article class="process-slide">
-            <div class="process-slide-media">
-              <img src="assets/stage 3.jpg" alt="Nalam on-site installation of a finished kitchen" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="process-slide-media journey-reveal journey-media">
+              <img src="assets/stage 3.jpg" alt="Nalam on-site installation of a finished kitchen" width="1024" height="1535" loading="lazy" decoding="async">
             </div>
             <div class="process-step">
-              <div class="step-number" data-i18n="process_step_4_num">STEP 03 — ON-SITE</div>
-              <h3 data-i18n="process_step_4_title">Real spaces, real work, real results.</h3>
-              <p data-i18n="process_step_4_desc">Our fitters protect your floors, level every run and finish the lighting and hardware on site. We hand over a clean room, a care guide and a five-year warranty, with maintenance on request.</p>
-              <div class="step-tags">
+              <div class="step-number journey-reveal journey-heading" data-i18n="process_step_4_num">STEP 03 — ON-SITE</div>
+              <h3 class="journey-reveal journey-heading" data-i18n="process_step_4_title">Real spaces, real work, real results.</h3>
+              <p class="journey-reveal journey-text" data-i18n="process_step_4_desc">Our fitters protect your floors, level every run and finish the lighting and hardware on site. We hand over a clean room, a care guide and a five-year warranty, with maintenance on request.</p>
+              <div class="step-tags journey-reveal journey-text">
                 <span class="step-tag" data-i18n="process_tag_4a">Professional installation</span>
                 <span class="step-tag" data-i18n="process_tag_4b">5-year warranty</span>
                 <span class="step-tag" data-i18n="process_tag_4c">Maintenance on request</span>
@@ -422,31 +411,26 @@
 
         <div class="materials-grid">
           <article class="material-card reveal">
-            <span class="material-num" aria-hidden="true">01</span>
             <span class="material-scope" data-i18n="material_1_scope">KITCHENS</span>
             <h3 data-i18n="material_1_title">Good Wood / Top Wood</h3>
             <p data-i18n="material_1_desc">Precision-built white HPL kitchen cabinetry engineered from renowned Good Wood and Top Wood boards for lasting moisture resistance, structural stability, and a refined modern finish.</p>
           </article>
           <article class="material-card reveal">
-            <span class="material-num" aria-hidden="true">02</span>
             <span class="material-scope" data-i18n="material_2_scope">BEDROOMS &amp; DRESSING</span>
             <h3 data-i18n="material_2_title">16mm Warp-Resistant Blockboard</h3>
             <p data-i18n="material_2_desc">Melamine-faced blockboard engineered with minimal gaps and a stable core, so long wardrobe runs stay true and doors keep their alignment.</p>
           </article>
           <article class="material-card reveal">
-            <span class="material-num" aria-hidden="true">03</span>
             <span class="material-scope" data-i18n="material_3_scope">WET ZONES</span>
             <h3 data-i18n="material_3_title">100% Water-Resistant Boardium</h3>
             <p data-i18n="material_3_desc">A dedicated bathroom core that resists humidity and splashes, paired with quartz tops and moisture-protected hardware.</p>
           </article>
           <article class="material-card reveal">
-            <span class="material-num" aria-hidden="true">04</span>
             <span class="material-scope" data-i18n="material_4_scope">HARDWARE</span>
             <h3 data-i18n="material_4_title">Turkish SAMET &amp; Italian FGV</h3>
             <p data-i18n="material_4_desc">Soft-close hinges and undermount runners selected for smooth travel and long service, tested piece by piece before installation.</p>
           </article>
           <article class="material-card reveal">
-            <span class="material-num" aria-hidden="true">05</span>
             <span class="material-scope" data-i18n="material_5_scope">LIGHTING</span>
             <h3 data-i18n="material_5_title">Warm Integrated LED Profiles</h3>
             <p data-i18n="material_5_desc">Concealed, dimmable profiles wash light across worktops and wardrobe interiors without glare or visible fittings.</p>
@@ -507,182 +491,11 @@
         </div>
       </div>
     </section>
-
-    <section class="faq-section section-pad" id="faq">
-      <div class="container faq-grid">
-        <div class="faq-intro">
-          <div class="section-header">
-            <div class="eyebrow" data-i18n="faq_eyebrow">GOOD TO KNOW</div>
-            <h2 class="section-title" data-i18n="faq_title">Questions, <em>answered.</em></h2>
-            <p class="section-lead" data-i18n="faq_lead">Everything you need before placing an order. If your question is not here, our team replies on WhatsApp within showroom hours.</p>
-          </div>
-          <a class="faq-contact" href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="faq_contact_label">Still deciding?</span>
-            <strong data-i18n="faq_contact_link">Talk to a designer</strong>
-          </a>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>
-              <span data-i18n="faq_q1">How does the flat 5,000 EGP delivery work?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer" data-i18n="faq_a1">One flat fee of 5,000 EGP covers delivery and professional installation anywhere in Cairo and Giza, up to the 2nd floor. The same fee applies whether your order is a single nightstand or a full room. Floors above the 2nd add a small surcharge; we ask for the floor number so the installation team arrives prepared.</div>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span data-i18n="faq_q2">Can I order without creating an account?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer" data-i18n="faq_a2">Yes. You can add pieces to your cart and save a wishlist without signing in. An account is required only when you confirm an order, so we can keep your order history, delivery details and warranty record in one place. If you sign in at checkout, your cart resumes exactly where you left it.</div>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span data-i18n="faq_q3">How do I pay with InstaPay or a mobile wallet?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer" data-i18n="faq_a3">Choose InstaPay or Mobile Wallet in the cart, confirm your order, and we send a bilingual summary to WhatsApp. Our team replies with the payment details and confirms your production slot. No card details are collected on this website.</div>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span data-i18n="faq_q4">Are the catalogue prices final?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer" data-i18n="faq_a4">Catalogue prices are a transparent starting point for the listed size and finish, including installation. Custom dimensions, premium stones or additional modules may change the final quote. We confirm every detail in writing before production begins.</div>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span data-i18n="faq_q5">What does the 5-year warranty cover?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer" data-i18n="faq_a5">The warranty covers structural joinery and supplied hardware under normal indoor use. It includes hinge and runner adjustment, manufacturing defects and structural stability. It does not cover accidental damage, water damage from external leaks or normal wear on fabrics.</div>
-          </details>
-          <details class="faq-item">
-            <summary>
-              <span data-i18n="faq_q6">Can I visit the showroom before ordering?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer" data-i18n="faq_a6">We would love that. The New Cairo showroom is open daily from 11:00 AM to 8:00 PM. Call or message us to book a consultation, and bring your room dimensions or floor plan if you have them.</div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section section-pad" id="contact">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow" data-i18n="contact_eyebrow">VISIT OR TALK TO US</div>
-          <h2 class="section-title" data-i18n="contact_title">Let's design your <em>zone.</em></h2>
-          <p class="section-lead" data-i18n="contact_lead">Book a showroom consultation, send your floor plan, or simply tell us what you are dreaming of. A designer will reply with the next practical step.</p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="showroom-card reveal">
-            <div class="showroom-top">
-              <h3 data-i18n="showroom_title">The New Cairo Showroom</h3>
-              <span class="showroom-open" data-i18n="showroom_open">Open daily</span>
-            </div>
-            <div class="showroom-item">
-              <div class="showroom-icon" aria-hidden="true">⌖</div>
-              <div>
-                <h4 data-i18n="showroom_address_label">ADDRESS</h4>
-                <p data-i18n="showroom_address">Nalam Showroom, Fifth Settlement, New Cairo, Egypt</p>
-              </div>
-            </div>
-            <div class="showroom-item">
-              <div class="showroom-icon" aria-hidden="true">☏</div>
-              <div>
-                <h4 data-i18n="showroom_phone_label">PHONE &amp; WHATSAPP</h4>
-                <p><a href="tel:+201132284750" dir="ltr">+20 11 32284750</a></p>
-              </div>
-            </div>
-            <div class="showroom-item">
-              <div class="showroom-icon" aria-hidden="true">◷</div>
-              <div>
-                <h4 data-i18n="showroom_hours_label">SHOWROOM HOURS</h4>
-                <p data-i18n="showroom_hours">Daily: 11:00 AM – 8:00 PM (Showroom &amp; Consultations)</p>
-              </div>
-            </div>
-            <div class="showroom-item">
-              <div class="showroom-icon" aria-hidden="true">✉</div>
-              <div>
-                <h4 data-i18n="showroom_orders_label">ORDERS &amp; DELIVERY</h4>
-                <p data-i18n="showroom_orders">Flat 5,000 EGP across Cairo &amp; Giza, installation included</p>
-              </div>
-            </div>
-            <div class="map-box">
-              <iframe src="https://maps.google.com/maps?q=New%20Cairo,%20Cairo%20Governorate,%20Egypt&t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Nalam showroom location in New Cairo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-              <div class="map-bar">
-                <a href="https://maps.app.goo.gl/vt4eZUMmj4ZkwLQM6" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="showroom_map_cta">Open in Google Maps</a>
-                <div class="showroom-socials">
-                  <a class="social-chip" href="https://www.instagram.com/nalam.kitchen.dressingroom/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                  <a class="social-chip" href="https://www.facebook.com/Nalam.KnD" target="_blank" rel="noopener noreferrer">Facebook</a>
-                  <a class="social-chip" href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <form class="contact-form reveal" id="contactForm" novalidate>
-            <div class="contact-form-head">
-              <h3 data-i18n="contact_form_title">Request a consultation</h3>
-              <p data-i18n="contact_form_sub">Tell us a little about the room. We reply on WhatsApp within showroom hours.</p>
-            </div>
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="contactName" data-i18n="form_name">Full name</label>
-                <input type="text" id="contactName" name="name" autocomplete="name" placeholder="Your full name" required>
-                <span class="field-error" data-error-for="contactName"></span>
-              </div>
-              <div class="form-field">
-                <label for="contactPhone" data-i18n="form_phone">Phone number</label>
-                <input type="tel" id="contactPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="01X XXXX XXXX" dir="ltr" required>
-                <span class="field-error" data-error-for="contactPhone"></span>
-              </div>
-              <div class="form-field">
-                <label for="contactGov" data-i18n="form_governorate">Governorate</label>
-                <select id="contactGov" name="governorate" required>
-                  <option value="" data-i18n="form_select">Select…</option>
-                  <option value="Cairo" data-i18n="gov_cairo">Cairo</option>
-                  <option value="Giza" data-i18n="gov_giza">Giza</option>
-                </select>
-                <span class="field-error" data-error-for="contactGov"></span>
-              </div>
-              <div class="form-field">
-                <label for="contactInterest" data-i18n="form_interest">I'm interested in</label>
-                <select id="contactInterest" name="interest" required>
-                  <option value="" data-i18n="form_select">Select…</option>
-                  <option value="Kitchen" data-i18n="interest_kitchen">Kitchen</option>
-                  <option value="Dressing room" data-i18n="interest_dressing">Dressing room</option>
-                  <option value="Bedroom" data-i18n="interest_bedroom">Bedroom</option>
-                  <option value="Full home" data-i18n="interest_full">Full home</option>
-                  <option value="Other" data-i18n="interest_other">Other</option>
-                </select>
-                <span class="field-error" data-error-for="contactInterest"></span>
-              </div>
-              <div class="form-field full">
-                <label for="contactMessage" data-i18n="form_message">Message <span>(optional)</span></label>
-                <textarea id="contactMessage" name="message" placeholder="Room size, preferred finish, timeline…"></textarea>
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 0.9rem;">
-              <span data-i18n="form_submit">Send via WhatsApp</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </button>
-            <p class="form-note" style="margin-top: 0.55rem;" data-i18n="form_note">By sending, you agree to be contacted about your enquiry. No card details are collected on this site.</p>
-            <div class="form-success" id="contactSuccess" role="status" data-i18n="form_success">Thank you — your message is ready in WhatsApp. Send it and our team will reply shortly.</div>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="assets/logo-light.png" alt="Nalam — Kitchen &amp; Dressing Room" class="footer-logo" width="433" height="220">
-        <p class="footer-slogan">Your Zone Is Glam.</p>
         <p class="footer-desc" data-i18n="footer_desc">Custom kitchens, dressing rooms and bespoke furniture, designed and built in New Cairo with certified materials, professional installation and a five-year warranty.</p>
         <div class="footer-badges">
           <span class="footer-badge" data-i18n="footer_badge_1">5-Year Warranty</span>
@@ -694,19 +507,19 @@
       <div class="footer-col">
         <h4 data-i18n="footer_explore">Explore</h4>
         <div class="footer-links">
-          <a href="#showcase" data-i18n="nav_showcase">Showcase</a>
-          <a href="#stages" data-i18n="nav_stages">Our Stages</a>
-          <a href="#catalogue" data-i18n="nav_catalogue">Catalogue</a>
-          <a href="#materials" data-i18n="nav_materials">Materials &amp; Hardware</a>
-          <a href="#delivery" data-i18n="nav_delivery">Delivery Promise</a>
-          <a href="#faq" data-i18n="footer_faq">FAQs</a>
+          <a href="Index.html#showcase" data-i18n="nav_showcase">Showcase</a>
+          <a href="Index.html#stages" data-i18n="nav_stages">Our Stages</a>
+          <a href="Index.html#catalogue" data-i18n="nav_catalogue">Catalogue</a>
+          <a href="Index.html#materials" data-i18n="nav_materials">Materials &amp; Hardware</a>
+          <a href="Index.html#delivery" data-i18n="nav_delivery">Delivery Promise</a>
+          <a href="Index.html#faq" data-i18n="footer_faq">FAQs</a>
         </div>
       </div>
 
       <div class="footer-col">
         <h4 data-i18n="footer_visit">Visit &amp; Contact</h4>
         <div class="footer-links">
-          <a href="#contact" data-i18n="nav_contact">Contact Us</a>
+          <a href="contact.html" data-i18n="nav_contact">Contact Us</a>
           <a href="tel:+201132284750" dir="ltr" class="tel-link">+20 11 32284750</a>
           <a href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="https://www.instagram.com/nalam.kitchen.dressingroom/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -719,7 +532,7 @@
     <div class="container footer-bottom">
       <span>© <span data-i18n="footer_copyright_prefix">Nalam Kitchen &amp; Dressing Room.</span> <span id="footerYear">2026</span> · <span data-i18n="footer_copyright_suffix">All rights reserved.</span></span>
       <div class="footer-bottom-links">
-        <a href="#catalogue" data-i18n="footer_shop">Shop the collection</a>
+        <a href="index.html#catalogue" data-i18n="footer_shop">Shop the collection</a>
         <a href="tel:+201132284750" dir="ltr">+20 11 32284750</a>
         <a href="#top" data-i18n="footer_back_top">Back to top ↑</a>
       </div>
@@ -776,6 +589,7 @@
                 <option value="" data-i18n="form_select">Select…</option>
                 <option value="Cairo" data-i18n="gov_cairo">Cairo</option>
                 <option value="Giza" data-i18n="gov_giza">Giza</option>
+                <option value="Other" data-i18n="gov_other">(Other)</option>
               </select>
               <span class="field-error" data-error-for="checkoutGov"></span>
             </div>
@@ -931,7 +745,6 @@
       <div class="auth-visual">
         <img src="assets/Sign up.png" alt="Nalam bedroom and dressing room" class="auth-visual-bg" width="1280" height="720" loading="lazy">
         <div class="auth-visual-content">
-          <img src="assets/Sign up.png" alt="Nalam" class="auth-visual-logo" width="433" height="220">
           <div>
             <h3 data-i18n="auth_visual_title">Your home, considered.</h3>
             <p data-i18n="auth_visual_desc">One account for your orders, delivery details and warranty record — kept quietly on this device.</p>
@@ -997,8 +810,40 @@
                 <option value="" data-i18n="form_select">Select…</option>
                 <option value="Cairo" data-i18n="gov_cairo">Cairo</option>
                 <option value="Giza" data-i18n="gov_giza">Giza</option>
+                <option value="Other" data-i18n="gov_other">(Other)</option>
               </select>
               <span class="field-error" data-error-for="signUpGov"></span>
+            </div>
+            <div class="form-field full">
+              <label for="signUpCity" data-i18n="auth_city">City / District</label>
+              <input type="text" id="signUpCity" name="city" autocomplete="address-level2" placeholder="New Cairo" required>
+              <span class="field-error" data-error-for="signUpCity"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpStreet" data-i18n="auth_street">Street address</label>
+              <input type="text" id="signUpStreet" name="street" autocomplete="address-line1" placeholder="Street name and number" required>
+              <span class="field-error" data-error-for="signUpStreet"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpBuilding" data-i18n="auth_building">Building / House number</label>
+              <input type="text" id="signUpBuilding" name="building" placeholder="Building / house number" required>
+              <span class="field-error" data-error-for="signUpBuilding"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpFloor" data-i18n="auth_floor">Floor number</label>
+              <select id="signUpFloor" name="floor" required>
+                <option value="" data-i18n="form_select">Select…</option>
+                <option value="0">Ground floor</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="higher" data-i18n="floor_higher">Higher</option>
+              </select>
+              <span class="field-error" data-error-for="signUpFloor"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpApartment" data-i18n="auth_apartment">Apartment number</label>
+              <input type="text" id="signUpApartment" name="apartment" placeholder="Apartment / unit number" inputmode="numeric">
+              <span class="field-error" data-error-for="signUpApartment"></span>
             </div>
             <div class="form-field full">
               <label for="signUpEmail" data-i18n="auth_email">Email address</label>
@@ -1060,89 +905,6 @@
           </div>
         </div>
 
-        <div id="profilePanel" hidden>
-          <div class="profile-head">
-            <div class="profile-avatar" id="profileAvatar" aria-hidden="true">N</div>
-            <div class="profile-head-text">
-              <h3 id="profileName">Nalam Customer</h3>
-              <span id="profileEmail">you@example.com</span>
-              <span class="profile-verified-badge" id="profileVerifiedBadge" data-i18n="profile_verified">Verified</span>
-            </div>
-          </div>
-
-          <div class="hub-tabs" role="tablist" aria-label="Account hub">
-            <button type="button" class="hub-tab active" id="hubProfileTab" role="tab" aria-selected="true" data-hub-tab="profile" data-i18n="hub_tab_profile">Profile</button>
-            <button type="button" class="hub-tab" id="hubOrdersTab" role="tab" aria-selected="false" data-hub-tab="orders" data-i18n="hub_tab_orders">My Orders</button>
-          </div>
-
-          <div class="hub-pane" id="hubProfilePane" role="tabpanel">
-            <div class="avatar-editor">
-              <div class="avatar-actions">
-                <label class="btn btn-outline btn-sm" for="avatarUpload">
-                  <span data-i18n="avatar_upload">Upload photo</span>
-                  <input type="file" id="avatarUpload" accept="image/*" hidden>
-                </label>
-                <button type="button" class="btn btn-ghost btn-sm" id="avatarRemoveBtn" data-i18n="avatar_remove">Remove photo</button>
-              </div>
-              <p class="avatar-hint" data-i18n="avatar_hint">JPG or PNG. Stored on this device only.</p>
-            </div>
-            <form class="auth-form" id="editProfileForm" novalidate>
-              <div class="form-field">
-                <label for="editFirstName" data-i18n="edit_first">First name</label>
-                <input type="text" id="editFirstName" autocomplete="given-name" required>
-                <span class="field-error" data-error-for="editFirstName"></span>
-              </div>
-              <div class="form-field">
-                <label for="editLastName" data-i18n="edit_last">Last name</label>
-                <input type="text" id="editLastName" autocomplete="family-name">
-                <span class="field-error" data-error-for="editLastName"></span>
-              </div>
-              <div class="form-field">
-                <label for="editPhone" data-i18n="auth_phone">Phone number</label>
-                <input type="tel" id="editPhone" autocomplete="tel" inputmode="tel" dir="ltr">
-                <span class="field-error" data-error-for="editPhone"></span>
-              </div>
-              <div class="form-field">
-                <label for="editGov" data-i18n="auth_gov">Governorate</label>
-                <select id="editGov">
-                  <option value="" data-i18n="form_select">Select…</option>
-                  <option value="Cairo" data-i18n="gov_cairo">Cairo</option>
-                  <option value="Giza" data-i18n="gov_giza">Giza</option>
-                </select>
-                <span class="field-error" data-error-for="editGov"></span>
-              </div>
-              <div class="form-field full">
-                <label for="editAddress" data-i18n="edit_address">Address</label>
-                <textarea id="editAddress" rows="2"></textarea>
-                <span class="field-error" data-error-for="editAddress"></span>
-              </div>
-              <div class="auth-banner" id="editBanner" role="status"></div>
-              <button type="submit" class="btn btn-primary btn-block full" data-i18n="edit_save">Save changes</button>
-            </form>
-          </div>
-
-          <div class="hub-pane" id="hubOrdersPane" role="tabpanel" hidden>
-            <div class="profile-stats">
-              <div class="profile-stat"><strong id="profileOrdersCount">0</strong><span data-i18n="profile_stat_orders">Orders</span></div>
-              <div class="profile-stat"><strong id="profileWishCount">0</strong><span data-i18n="profile_stat_wishlist">Wishlist</span></div>
-              <div class="profile-stat"><strong id="profileCartCount">0</strong><span data-i18n="profile_stat_cart">In cart</span></div>
-            </div>
-            <div class="profile-orders">
-              <h4 data-i18n="profile_recent_orders">My orders</h4>
-              <div id="profileOrdersList"></div>
-            </div>
-          </div>
-
-          <div class="profile-actions">
-            <button type="button" class="btn btn-primary" data-open-cart data-close-auth data-i18n="profile_view_cart">View cart</button>
-            <button type="button" class="btn btn-outline" data-open-wishlist data-close-auth data-i18n="profile_view_wishlist">Wishlist</button>
-            <button type="button" class="btn btn-ghost" id="signOutBtn" data-i18n="profile_signout">Sign Out</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
     <div class="terms-panel">
       <button type="button" class="modal-close" data-close-terms aria-label="Close terms">&times;</button>
@@ -1158,7 +920,7 @@
         </section>
         <section class="terms-section">
           <h3 data-i18n="terms_deposit_title">2. Deposit &amp; cancellation</h3>
-          <p data-i18n="terms_deposit_body">A 50% deposit is required to start production. The deposit is refundable in full up to 7 days after order confirmation, or until materials are cut — whichever comes first. Cancellations after production starts are non-refundable for the work already completed.</p>
+          <p data-i18n="terms_deposit_body">A 60% deposit is required to start production. The deposit is refundable in full until materials are bought or cut — whichever comes first. Cancellations after production starts are non-refundable for the work already completed.</p>
         </section>
         <section class="terms-section">
           <h3 data-i18n="terms_delivery_title">3. Delivery &amp; floor rules</h3>
@@ -1185,8 +947,6 @@
       <img src="assets/logo.png" alt="Enlarged Nalam project photograph" id="zoomModalImg" width="1200" height="900">
     </div>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="floating-actions">
     <a class="float-btn float-wa" href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer" aria-label="Chat with Nalam on WhatsApp">

@@ -70,7 +70,7 @@ window.NALAM_PRODUCTS = [
     titleEn: 'Lumière Walk-In Dressing Suite',
     titleAr: 'دريسينج روم لوميير متكامل',
     dimensions: '320 × 60 × 260 cm (Custom)',
-    priceEgp: 94000,
+    priceEgp: 50000,
     materialEn: '16mm warp-resistant melamine-faced blockboard with minimal-gap precision joinery, smoked bronze glass doors and warm LED profiles.',
     materialAr: 'كونتر ميلامين مقاوم للتقوس 16 مم بتقفيل دقيق وأقل فراغات ممكنة مع ضلف زجاج برونزي وإضاءة ليد دافئة.',
     hardwareEn: 'Turkish SAMET soft-close hinges • Italian FGV undermount soft-close drawer runners',

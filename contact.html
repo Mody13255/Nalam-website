@@ -74,10 +74,8 @@
   }
   </script>
 </head>
-<body data-page="contact"
-      data-title-ar="تواصل مع نالام — معرض القاهرة الجديدة والاستشارات"
-      data-description-ar="زر معرض نالام في التجمع الخامس بالقاهرة الجديدة أو احجز استشارة مطابخ ودريسينج روم وأثاث مخصص. اتصل أو راسلنا على واتساب أو أرسل مخططك."
-      data-description-en="Visit the Nalam New Cairo showroom in Fifth Settlement or book a kitchen, dressing room and bespoke furniture consultation. Call, message on WhatsApp, or send your floor plan.">
+<body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -87,7 +85,7 @@
         <span class="announcement-dot" aria-hidden="true"></span>
         <span data-i18n="announcement_text"><strong>Flat 5,000 EGP</strong> delivery &amp; professional installation across Cairo &amp; Giza.</span>
         <span class="desktop-only" aria-hidden="true">•</span>
-        <a href="index.html#delivery" class="announcement-link" data-i18n="announcement_link">See the delivery promise</a>
+        <a href="Index.html#delivery" class="announcement-link" data-i18n="announcement_link">See the delivery promise</a>
       </div>
     </div>
     <div class="container header-inner">
@@ -95,36 +93,57 @@
         <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
           <span aria-hidden="true">☰</span>
         </button>
-        <a href="index.html" class="brand-lockup" aria-label="Nalam home">
+        <a href="#top" class="brand-lockup" aria-label="Nalam home">
           <img src="assets/logo.png" alt="Nalam — Kitchen &amp; Dressing Room" class="brand-logo" width="433" height="220">
           <span class="brand-divider" aria-hidden="true"></span>
-          <span class="brand-slogan">Your Zone Is Glam.</span>
+          <img src="assets/Slogan.png" alt="Your Zone Is Glam" class="brand-slogan-img">
         </a>
       </div>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="index.html#showcase" data-nav="showcase" data-i18n="nav_showcase">Showcase</a></li>
-          <li><a href="index.html#stages" data-nav="stages" data-i18n="nav_stages">Our Stages</a></li>
-          <li><a href="index.html#catalogue" data-nav="catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
-          <li><a href="index.html#materials" data-nav="materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
-          <li><a href="#contact" class="active" data-nav="contact" data-i18n="nav_contact">Contact Us</a></li>
+          <li><a href="#showcase" class="active" data-nav="showcase" data-i18n="nav_showcase">Showcase</a></li>
+          <li><a href="#stages" data-nav="stages" data-i18n="nav_stages">Our Stages</a></li>
+          <li><a href="#catalogue" data-nav="catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
+          <li><a href="#materials" data-nav="materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
+          <li><a href="contact.html" data-nav="contact" data-i18n="nav_contact">Contact Us</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn" data-open-wishlist aria-label="Open wishlist">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
-          <span class="badge-count" data-wish-badge>0</span>
-        </button>
-        <button type="button" class="icon-btn" data-open-cart aria-label="Open shopping cart">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<button type="button" class="icon-btn header-wishlist-btn" data-open-wishlist aria-label="Open wishlist">
+  <span class="headerwish" aria-hidden="true">
+    <svg class="icon Icon-wish" width="16" height="16" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+  </span>
+  <span class="badge-count" data-wish-badge>0</span>
+</button>
+<button type="button" class="icon-btn header-shop-btn" data-open-cart aria-label="Open shopping cart">
+          <span class="headershop" aria-hidden="true">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </span>
           <span class="badge-count" data-cart-badge>0</span>
         </button>
-        <button type="button" class="icon-btn" data-open-auth aria-label="Open account">
-          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-          <span class="icon-btn-label" data-account-label>Sign In</span>
-        </button>
+        <div class="header-account-wrap" data-account-wrap>
+          <button type="button" class="icon-btn header-auth-btn" data-open-auth aria-label="Open account" aria-expanded="false">
+            <span class="header-avatar" data-account-avatar aria-hidden="true">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </span>
+            <span class="icon-btn-label" data-account-label>Sign In</span>
+          </button>
+
+          <div class="account-dropdown" id="accountDropdown" role="menu" hidden>
+            <button type="button" class="account-dropdown-item" data-account-nav="hub" role="menuitem">
+              Account Hub
+            </button>
+            <button type="button" class="account-dropdown-item" data-account-nav="orders" role="menuitem">
+              My Orders & Payments
+            </button>
+            <div class="account-dropdown-divider"></div>
+            <button type="button" class="account-dropdown-item is-danger" data-account-logout role="menuitem">
+              Sign Out
+            </button>
+          </div>
+        </div>
         <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
           <span data-i18n="lang_btn">عربي</span>
         </button>
@@ -141,12 +160,12 @@
     </div>
     <nav aria-label="Mobile primary navigation">
       <ul class="mobile-drawer-links">
-        <li><a href="index.html#showcase" data-i18n="nav_showcase">Showcase</a></li>
-        <li><a href="index.html#stages" data-i18n="nav_stages">Our Stages</a></li>
-        <li><a href="index.html#catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
-        <li><a href="index.html#materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
-        <li><a href="index.html#delivery" data-i18n="nav_delivery">Delivery Promise</a></li>
-        <li><a href="#contact" data-i18n="nav_contact">Contact Us</a></li>
+        <li><a href="#showcase" data-i18n="nav_showcase">Showcase</a></li>
+        <li><a href="#stages" data-i18n="nav_stages">Our Stages</a></li>
+        <li><a href="#catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
+        <li><a href="#materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
+        <li><a href="#delivery" data-i18n="nav_delivery">Delivery Promise</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
       </ul>
     </nav>
     <div class="mobile-drawer-actions">
@@ -172,7 +191,7 @@
           <h1 class="section-title" data-i18n="contact_title">Let's design your <em>zone.</em></h1>
           <p class="section-lead" data-i18n="contact_lead">Book a showroom consultation, send your floor plan, or simply tell us what you are dreaming of. A designer will reply with the next practical step.</p>
           <div class="hero-actions" style="margin-top: 1.4rem;">
-            <a href="#contact-form" class="btn btn-primary">
+            <a href="contact.html-form" class="btn btn-primary">
               <span data-i18n="contact_form_title">Request a consultation</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
@@ -302,11 +321,10 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+ <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="assets/logo-light.png" alt="Nalam — Kitchen &amp; Dressing Room" class="footer-logo" width="433" height="220">
-        <p class="footer-slogan">Your Zone Is Glam.</p>
         <p class="footer-desc" data-i18n="footer_desc">Custom kitchens, dressing rooms and bespoke furniture, designed and built in New Cairo with certified materials, professional installation and a five-year warranty.</p>
         <div class="footer-badges">
           <span class="footer-badge" data-i18n="footer_badge_1">5-Year Warranty</span>
@@ -318,22 +336,23 @@
       <div class="footer-col">
         <h4 data-i18n="footer_explore">Explore</h4>
         <div class="footer-links">
-          <a href="index.html#showcase" data-i18n="nav_showcase">Showcase</a>
-          <a href="index.html#stages" data-i18n="nav_stages">Our Stages</a>
-          <a href="index.html#catalogue" data-i18n="nav_catalogue">Catalogue</a>
-          <a href="index.html#materials" data-i18n="nav_materials">Materials &amp; Hardware</a>
-          <a href="index.html#delivery" data-i18n="nav_delivery">Delivery Promise</a>
-          <a href="index.html#faq" data-i18n="footer_faq">FAQs</a>
+          <a href="Index.html#showcase" data-i18n="nav_showcase">Showcase</a>
+          <a href="Index.html#stages" data-i18n="nav_stages">Our Stages</a>
+          <a href="Index.html#catalogue" data-i18n="nav_catalogue">Catalogue</a>
+          <a href="Index.html#materials" data-i18n="nav_materials">Materials &amp; Hardware</a>
+          <a href="Index.html#delivery" data-i18n="nav_delivery">Delivery Promise</a>
+          <a href="Index.html#faq" data-i18n="footer_faq">FAQs</a>
         </div>
       </div>
 
       <div class="footer-col">
         <h4 data-i18n="footer_visit">Visit &amp; Contact</h4>
         <div class="footer-links">
-          <a href="#contact" data-i18n="nav_contact">Contact Us</a>
+          <a href="contact.html" data-i18n="nav_contact">Contact Us</a>
           <a href="tel:+201132284750" dir="ltr" class="tel-link">+20 11 32284750</a>
           <a href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="https://www.instagram.com/nalam.kitchen.dressingroom/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/Nalam.KnD" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a href="contact.html" data-i18n="footer_showroom_page">Showroom &amp; Directions</a>
         </div>
         <p class="footer-hours" data-i18n="footer_hours">Daily: 11:00 AM – 8:00 PM<br>Fifth Settlement, New Cairo</p>
@@ -636,8 +655,6 @@
       </div>
     </div>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="floating-actions">
     <a class="float-btn float-wa" href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer" aria-label="Chat with Nalam on WhatsApp">

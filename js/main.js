@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    NALAM — Storefront interactions
    Cart, wishlist, accounts, checkout, catalogue, language and motion
    ========================================================================== */
@@ -223,6 +223,7 @@
     form_select: 'اختر…',
     gov_cairo: 'القاهرة',
     gov_giza: 'الجيزة',
+    gov_other: '(Other)',
     form_interest: 'مهتم بـ',
     interest_kitchen: 'مطبخ',
     interest_dressing: 'دريسينج روم',
@@ -312,6 +313,11 @@
     auth_confirm: 'تأكيد كلمة المرور',
     auth_signup_cta: 'إنشاء الحساب',
     auth_signup_note: 'بإنشاء حساب توافق على التواصل معك بخصوص طلباتك واستشاراتك. لا تُحفظ بيانات البطاقات.',
+    auth_city: 'City / District',
+    auth_street: 'Street address',
+    auth_building: 'Building / House number',
+    auth_floor: 'Floor number',
+    auth_apartment: 'Apartment number',
     profile_stat_orders: 'الطلبات',
     profile_stat_wishlist: 'المفضلة',
     profile_stat_cart: 'في السلة',
@@ -346,14 +352,37 @@
     terms_lead_title: '1. التصنيع المخصص ومواعيد التسليم',
     terms_lead_body: 'تُصنع كل قطعة من نالام حسب الطلب. مدة التصنيع عادةً 4–8 أسابيع من التصميم ثلاثي الأبعاد المؤكد والدفعة، حسب توفر الخامات والتشطيب. نؤكد موعداً تقديرياً كتابياً قبل بدء التصنيع.',
     terms_deposit_title: '2. الدفعة المقدمة والإلغاء',
-    terms_deposit_body: 'تُطلب دفعة مقدمة بنسبة 50% لبدء التصنيع. الدفعة قابلة للاسترداد الكامل حتى 7 أيام بعد تأكيد الطلب، أو حتى قطع الخامات — أيهما أسبق. الإلغاء بعد بدء التصنيع غير قابل للاسترداد عن الأعمال المنجزة.',
+    terms_deposit_body: 'تُطلب دفعة مقدمة بنسبة 60% لبدء التصنيع. الدفعة قابلة للاسترداد حتى يتم شراء الخامات أو تقطيعها— أيهما أسبق. الإلغاء بعد بدء التصنيع غير قابل للاسترداد.',
     terms_delivery_title: '3. التوصيل وقواعد الأدوار',
     terms_delivery_body: 'التوصيل والتركيب الاحترافي بسعر ثابت 5,000 جنيه في القاهرة والجيزة، حتى الدور الثاني. الأدوار الأعلى، أو المواقع غير الآمنة للشحن، قد تخضع لرسوم إضافية يُتفق عليها كتابياً قبل الشحن.',
     terms_warranty_title: '4. نطاق الضمان',
     terms_warranty_body: 'نوفّر ضماناً لمدة 5 سنوات يغطي الأثاث والأطقم وأعطال التصنيع عند الاستخدام المنزلي الطبيعي. لا يشمل الضرر الناتج عن سوء الاستخدام أو تسرّب المياه أو التعديل غير المصرح به أو الاستهلاك الطبيعي للأسطح.',
     terms_abuse_title: '5. حماية من الاستغلال',
     terms_abuse_body: 'يحتفظ نالام بالحق في رفض أو تقييد أو إلغاء أي طلب أو حساب يستغل أخطاء التسعير أو الخصومات أو الدفع، أو يستخدم أدوات آلية، أو يمارس نشاطاً احتيالياً. قد يؤدي الاستغلال المؤكد إلى بطلان الاسترداد والدفعة والضمان، وقد نصحّح أو نلغي المعاملات المتأثرة.',
-    terms_agree: 'أوافق — متابعة'
+    terms_agree: 'أوافق — متابعة',
+
+    /* --- Account Hub Dashboard (account.html) --- */
+    hub_guest_eyebrow: 'منطقة الأعضاء',
+    hub_guest_title: 'سجّل الدخول للوصول إلى لوحة حسابك',
+    hub_guest_desc: 'عرض وتعديل ملفك الشخصي وبيانات التوصيل وتاريخ طلباتك في مكان واحد.',
+    hub_guest_cta: 'تسجيل الدخول / إنشاء حساب',
+    hub_upload_photo: 'رفع صورة',
+    hub_remove_photo: 'إزالة',
+    hub_avatar_hint: 'PNG أو JPG أو WebP · حد أقصى 256×256 بكسل',
+    hub_stat_cart: 'السلة',
+    hub_stat_wish: 'المفضلة',
+    hub_stat_orders: 'الطلبات',
+    hub_payment_tracking: 'الدفع والتتبع',
+    hub_sign_out: 'تسجيل الخروج',
+    hub_section_personal_eyebrow: 'القسم أ',
+    hub_section_personal: 'البيانات الشخصية',
+    hub_full_name: 'الاسم الكامل',
+    hub_phone: 'الهاتف / واتساب',
+    hub_email: 'البريد الإلكتروني',
+    hub_section_address_eyebrow: 'القسم ب',
+    hub_section_address: 'عنوان التوصيل في القاهرة والجيزة',
+    hub_save_changes: 'حفظ التغييرات',
+    hub_save_note: 'تُحدَّث بيانات الدفع السريع فور الحفظ.'
   };
 
   var MESSAGES = {
@@ -447,7 +476,32 @@
       avatar_failed: 'Could not load that image. Please try another.',
       avatar_removed: 'Profile photo removed.',
       date_locale: 'en-GB',
-      footer_year: '2026'
+      footer_year: '2026',
+
+      /* --- Account Hub Dashboard (account.html) --- */
+      hub_guest_eyebrow: 'MEMBER AREA',
+      hub_guest_title: 'Sign in to access your Account Hub',
+      hub_guest_desc: 'View and edit your profile, delivery details, and order history all in one place.',
+      hub_guest_cta: 'Sign In / Create Account',
+      hub_upload_photo: 'Upload Photo',
+      hub_remove_photo: 'Remove',
+      hub_avatar_hint: 'PNG, JPG or WebP · max 256×256px',
+      hub_stat_cart: 'Cart Items',
+      hub_stat_wish: 'Wishlist',
+      hub_stat_orders: 'Orders',
+      hub_payment_tracking: 'Payment & Tracking',
+      hub_sign_out: 'Sign Out',
+      hub_section_personal_eyebrow: 'SECTION A',
+      hub_section_personal: 'Personal Details',
+      hub_full_name: 'Full Name',
+      hub_phone: 'Phone / WhatsApp',
+      hub_email: 'Email Address',
+      hub_section_address_eyebrow: 'SECTION B',
+      hub_section_address: 'Cairo & Giza Delivery Address',
+      hub_save_changes: 'Save Changes',
+      hub_save_note: 'Changes update your checkout autofill instantly.',
+      hub_profile_saved: 'Profile details updated.',
+      hub_profile_saved_ar: 'تم تحديث بيانات الحساب'
     },
     ar: {
       signin_label: 'تسجيل الدخول',
@@ -538,7 +592,32 @@
       avatar_failed: 'تعذر تحميل الصورة. جرّب صورة أخرى.',
       avatar_removed: 'تمت إزالة صورة الملف الشخصي.',
       date_locale: 'ar-EG',
-      footer_year: '2026'
+      footer_year: '2026',
+
+      /* --- Account Hub Dashboard (account.html) --- */
+      hub_guest_eyebrow: 'منطقة الأعضاء',
+      hub_guest_title: 'سجّل الدخول للوصول إلى لوحة حسابك',
+      hub_guest_desc: 'عرض وتعديل ملفك الشخصي وبيانات التوصيل وتاريخ طلباتك في مكان واحد.',
+      hub_guest_cta: 'تسجيل الدخول / إنشاء حساب',
+      hub_upload_photo: 'رفع صورة',
+      hub_remove_photo: 'إزالة',
+      hub_avatar_hint: 'PNG أو JPG أو WebP · حد أقصى 256×256 بكسل',
+      hub_stat_cart: 'السلة',
+      hub_stat_wish: 'المفضلة',
+      hub_stat_orders: 'الطلبات',
+      hub_payment_tracking: 'الدفع والتتبع',
+      hub_sign_out: 'تسجيل الخروج',
+      hub_section_personal_eyebrow: 'القسم أ',
+      hub_section_personal: 'البيانات الشخصية',
+      hub_full_name: 'الاسم الكامل',
+      hub_phone: 'الهاتف / واتساب',
+      hub_email: 'البريد الإلكتروني',
+      hub_section_address_eyebrow: 'القسم ب',
+      hub_section_address: 'عنوان التوصيل في القاهرة والجيزة',
+      hub_save_changes: 'حفظ التغييرات',
+      hub_save_note: 'تُحدَّث بيانات الدفع السريع فور الحفظ.',
+      hub_profile_saved: 'تم تحديث بيانات الحساب',
+      hub_profile_saved_ar: 'تم تحديث بيانات الحساب'
     }
   };
 
@@ -1016,13 +1095,120 @@
     }
   }
 
-  function updateAccountLabel() {
+function updateAccountLabel() {
     var account = currentAccount();
-    var label = account ? account.name.trim().split(/\s+/)[0] : t('signin_label');
-    $$('[data-account-label]').forEach(function (node) {
-      node.textContent = label;
+    var defaultSvg = '<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
+    var guestGate = document.getElementById('accountHubGuest');
+    var signedInHub = document.getElementById('accountHubMember');
+    if (guestGate) guestGate.hidden = Boolean(account);
+    if (signedInHub) signedInHub.hidden = !Boolean(account);
+
+    $$('[data-open-auth]').forEach(function (btn) {
+      btn.addEventListener('click', function (event) {
+        event.preventDefault();
+        if (currentAccount()) {
+          // Signed in: toggle header dropdown if inside header
+          if (btn.closest('[data-account-wrap]')) {
+            toggleAccountDropdown();
+          }
+          return;
+        }
+        // Signed out: always open Sign In / Create Account modal
+        if (!refs.authModalBackdrop) return;
+        closeAccountDropdown();
+        closeCart(false);
+        closeWishlist(false);
+        closeProduct(false);
+        closeMobile(false);
+        rememberFocus();
+        showAuthForms();
+        refs.authModalBackdrop.classList.add('open');
+        lockBody();
+      });
+    });
+
+    $$('[data-open-auth]').forEach(function (btn) {
+      var labelNode = btn.querySelector('[data-account-label]');
+      var avatarNode = btn.querySelector('[data-account-avatar]');
+      if (!labelNode) return;
+
+      if (account) {
+        var parts = account.name.trim().split(/\s+/);
+        var firstName = parts[0];
+        var initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+
+        btn.classList.add('is-logged-in');
+        labelNode.textContent = firstName;
+        if (avatarNode) {
+          avatarNode.innerHTML = account.avatarUrl
+            ? '<img src="' + account.avatarUrl + '" alt="' + firstName + '">'
+            : initials;
+        }
+      } else {
+        btn.classList.remove('is-logged-in');
+        labelNode.textContent = t('signin_label');
+        if (avatarNode) avatarNode.innerHTML = defaultSvg;
+      }
     });
   }
+
+const authBtn = document.querySelector('[data-open-auth]');
+const accountDropdown = document.getElementById('accountDropdown');
+
+function closeAccountDropdown() {
+  if (!accountDropdown || !authBtn) return;
+  accountDropdown.hidden = true;
+  authBtn.setAttribute('aria-expanded', 'false');
+}
+
+if (authBtn && accountDropdown) {
+  // Use capture phase (true) so this runs BEFORE any older [data-open-auth] modal listener
+  authBtn.addEventListener('click', (e) => {
+    const isSignedIn = authBtn.classList.contains('is-logged-in');
+
+    if (isSignedIn) {
+      e.preventDefault();
+      e.stopImmediatePropagation(); // Stops the old Sign-In popup from opening
+      const willOpen = accountDropdown.hidden;
+      accountDropdown.hidden = !willOpen;
+      authBtn.setAttribute('aria-expanded', String(willOpen));
+    } else {
+      closeAccountDropdown();
+      // Not signed in: let your existing Sign-In modal listener open normally
+    }
+  }, true);
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-account-wrap]')) {
+    closeAccountDropdown();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-account-wrap]')) {
+    closeAccountDropdown();
+  }
+});
+
+document.querySelectorAll('[data-account-nav]').forEach((item) => {
+  item.addEventListener('click', () => {
+    const view = item.dataset.accountNav; // 'hub' or 'orders'
+    closeAccountDropdown();
+
+    if (view === 'hub') {
+      openAccountHub('profile'); // opens Account Hub (full name, email, phone, delivery address)
+    } else if (view === 'orders') {
+      openAccountHub('orders');  // opens My Orders & Payments (links to payment + admin-controlled chat page)
+    }
+  });
+});
+
+document.querySelector('[data-account-logout]')?.addEventListener('click', () => {
+  closeAccountDropdown();
+  logoutUser(); // clears session and calls syncAccountHeaderUI(null)
+});
 
   function addToCart(productId, qty, options) {
     var product = PRODUCT_MAP.get(productId);
@@ -1797,7 +1983,8 @@
         showCheckoutSuccess(t('resume_success'));
       }, 180);
     } else {
-      showProfilePanel();
+      closeAuth();
+      if (typeof syncHeaderAccount === 'function') syncHeaderAccount();
     }
   }
 
@@ -1898,13 +2085,17 @@
         governorate: gov,
         firstName: firstName,
         lastName: lastName,
+        city: refs.signUpCity ? refs.signUpCity.value.trim() : '',
+        street: refs.signUpStreet ? refs.signUpStreet.value.trim() : '',
+        building: refs.signUpBuilding ? refs.signUpBuilding.value.trim() : '',
+        apartment: refs.signUpApartment ? refs.signUpApartment.value.trim() : '',
         address: '',
         avatar: '',
         verified: false,
         passwordSalt: record.salt,
         passwordHash: record.hash,
         createdAt: new Date().toISOString(),
-        lastFloor: null,
+        lastFloor: refs.signUpFloor ? (refs.signUpFloor.value || null) : null,
         orders: []
       };
       state.accounts.push(account);
@@ -2281,27 +2472,42 @@
     if (restore !== false) restoreFocus();
   }
 
+  function closeAccountDropdown() {
+    var dropdown = document.getElementById('accountDropdown');
+    if (dropdown) dropdown.hidden = true;
+    $$('[data-open-auth]').forEach(function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
   function openAuth(mode) {
+    var account = currentAccount();
+    if (account) {
+      var dropdown = document.getElementById('accountDropdown');
+      if (dropdown) {
+        var willOpen = dropdown.hidden;
+        dropdown.hidden = !willOpen;
+        $$('[data-open-auth]').forEach(function (btn) {
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+      return;
+    }
+
+    closeAccountDropdown();
     if (!refs.authModalBackdrop) return;
     closeCart(false);
     closeWishlist(false);
     closeProduct(false);
     closeMobile(false);
     rememberFocus();
-    var account = currentAccount();
-    if (account) {
-      showProfilePanel();
-    } else {
-      showAuthForms();
-      switchAuthTab(mode || 'signin', false);
-      if (state.pendingCheckout) showAuthBanner(t('auth_banner'));
-    }
+    showAuthForms();
+    switchAuthTab(mode || 'signin', false);
+    if (state.pendingCheckout) showAuthBanner(t('auth_banner'));
     refs.authModalBackdrop.classList.add('open');
     lockBody();
-    if (!account) {
-      var target = state.authMode === 'signup' ? refs.signUpName : refs.signInEmail;
-      if (target) window.setTimeout(function () { target.focus({ preventScroll: true }); }, 120);
-    }
+    var target = state.authMode === 'signup' ? refs.signUpName : refs.signInEmail;
+    if (target) window.setTimeout(function () { target.focus({ preventScroll: true }); }, 120);
   }
 
   function closeAuth(restore) {
@@ -2582,6 +2788,73 @@
     nodes.forEach(function (node) { observer.observe(node); });
   }
 
+  /* ------------------------------------------------------------------------
+     THE NALAM JOURNEY — reveal + horizontal wheel/touch scroll for stage frames
+     ------------------------------------------------------------------------ */
+  function initJourney() {
+    var nodes = $$('.journey-reveal');
+    if (!nodes.length) return;
+
+    // Progressive enhancement: only start hidden when we can animate and IO is
+    // available. Without JS (or under reduced motion) the stage stays visible.
+    var canAnimate = !REDUCED_MOTION && ('IntersectionObserver' in window);
+    if (!canAnimate) return;
+
+    nodes.forEach(function (node) { node.classList.add('journey-hidden'); });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('journey-hidden');
+        entry.target.classList.add('journey-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    nodes.forEach(function (node) { observer.observe(node); });
+
+    // Horizontal stage slider. Translate vertical wheel scroll into left/right
+    // sliding of the stages, and hand the vertical scroll back to the page once
+    // we reach the first or last stage so the user is never stuck here.
+    var carousel = $('#processCarousel');
+    if (carousel) {
+      var slides = carousel.querySelectorAll('.process-slide');
+      if (slides.length) {
+        var gap = parseFloat(getComputedStyle(carousel).gap) || 0;
+        var slideWidth = slides[0].offsetWidth + gap;
+        var index = 0;
+
+        carousel.addEventListener('wheel', function (e) {
+          // React only to mostly-vertical gestures; let horizontal wheel / trackpad
+          // two-finger left-right drive the browser's native horizontal scroll.
+          if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+          if (!e.deltaY) return;
+
+          // Keep the stage index in sync with the live scroll position, so a stage
+          // reached by dragging or keyboard can still be advanced/returned with the
+          // wheel.
+          index = Math.round(carousel.scrollLeft / slideWidth);
+
+          var dir = e.deltaY > 0 ? 1 : -1;
+          var nextIndex = index + dir;
+
+          // Off an edge in the scroll direction -> let the page scroll vertically
+          // so the user is never stuck here.
+          if (nextIndex < 0 || nextIndex >= slides.length) {
+            return;
+          }
+
+          e.preventDefault();
+          index = nextIndex;
+          // Jump to the next/prev stage as a whole slide. Because the target is
+          // exactly a snap point, the mandatory scroll-snap can't slide it back to
+          // the current stage (the bug caused by a small pixel delta fighting
+          // scroll-behavior: smooth + scroll-snap-type: x mandatory).
+          carousel.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
+        }, { passive: false });
+      }
+    }
+  }
+
   function initScrollEffects() {
     var ticking = false;
     function requestUpdate() {
@@ -2693,7 +2966,7 @@
       'modalDimensions', 'modalMaterial', 'modalHardware', 'modalFinish', 'modalCode',
       'authModalBackdrop', 'authForms', 'authTitle', 'authSubtitle', 'signInTab', 'signUpTab',
       'signInForm', 'signUpForm', 'authBanner', 'signInEmail', 'signInPassword',
-      'signUpName', 'signUpPhone', 'signUpGov', 'signUpEmail', 'signUpPassword', 'signUpConfirm', 'passwordMeter',
+      'signUpName', 'signUpPhone', 'signUpGov', 'signUpCity', 'signUpStreet', 'signUpBuilding', 'signUpFloor', 'signUpApartment', 'signUpEmail', 'signUpPassword', 'signUpConfirm', 'passwordMeter',
       'profilePanel', 'profileAvatar', 'profileName', 'profileEmail', 'profileOrdersCount', 'profileWishCount',
       'profileCartCount', 'profileOrdersList', 'signOutBtn',
       'signUpTerms', 'verifyPanel', 'verifyBanner', 'verifyForm', 'verifyCode', 'resendCodeBtn', 'verifyDemoCode',
@@ -2701,7 +2974,16 @@
       'avatarUpload', 'avatarRemoveBtn', 'editProfileForm', 'editFirstName', 'editLastName', 'editPhone', 'editGov', 'editAddress', 'editBanner',
       'zoomModal', 'zoomModalImg', 'zoomClose', 'toast', 'backToTop',
       'contactForm', 'contactName', 'contactPhone', 'contactGov', 'contactInterest', 'contactMessage', 'contactSuccess',
-      'footerYear'
+      'footerYear',
+      /* Account Hub Dashboard (account.html) */
+      'accountHubGuest', 'accountHubMember',
+      'hubAvatarPreview', 'hubAvatarInput', 'hubRemoveAvatarBtn',
+      'hubDisplayName', 'hubDisplayEmail', 'hubVerifiedBadge', 'hubEmailVerifiedBadge',
+      'hubStatCart', 'hubStatWish', 'hubStatOrders',
+      'hubSignoutBtn', 'hubEditForm',
+      'hubFullName', 'hubPhone', 'hubEmail',
+      'hubGov', 'hubCity', 'hubStreet', 'hubBuilding', 'hubFloor', 'hubApartment',
+      'hubSaveBtn'
     ];
     ids.forEach(function (id) {
       refs[id] = document.getElementById(id);
@@ -3015,6 +3297,37 @@
         if (event.target === refs.authModalBackdrop) closeAuth();
       });
     }
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('[data-account-wrap]')) {
+        closeAccountDropdown();
+      }
+    });
+
+$$('[data-account-nav]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        var view = item.getAttribute('data-account-nav');
+        closeAccountDropdown();
+
+        if (view === 'hub') {
+          window.location.href = 'account.html';
+        } else if (view === 'orders') {
+          window.location.href = 'payment.html';
+        }
+      });
+    });
+
+var logoutBtn = document.querySelector('[data-account-logout]');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function () {
+        closeAccountDropdown();
+        state.sessionId = null;
+        writeText(STORE_KEYS.session, '');
+        updateAccountLabel();
+        renderProfile();
+        showToast(t('signed_out') || 'Signed out');
+      });
+    }
+
     if (refs.productModalBackdrop) {
       refs.productModalBackdrop.addEventListener('click', function (event) {
         if (event.target === refs.productModalBackdrop) closeProduct();
@@ -3052,6 +3365,10 @@
         governorate: account.governorate || '',
         firstName: account.firstName || '',
         lastName: account.lastName || '',
+        city: account.city || '',
+        street: account.street || '',
+        building: account.building || '',
+        apartment: account.apartment || '',
         address: account.address || '',
         avatar: account.avatar || '',
         verified: !!account.verified,
@@ -3089,6 +3406,7 @@
     updateBadges(false, false);
     updateAccountLabel();
     initReveal();
+    initJourney();
     initScrollEffects();
     prefillCheckout();
     updatePasswordMeter();
@@ -3101,6 +3419,481 @@
   } else {
     init();
   }
+
+  /* ======================================================================
+     Account Hub Dashboard — account.html specific logic
+     ====================================================================== */
+
+  /**
+   * Sync the guest/member visibility and populate the hub when signed in.
+   * Called on init and after any sign-in / sign-out event.
+   */
+  function syncAccountHubPage() {
+    var guestEl  = document.getElementById('accountHubGuest');
+    var memberEl = document.getElementById('accountHubMember');
+    if (!guestEl && !memberEl) return; // Not on account.html
+
+    var account = currentAccount();
+
+    if (account) {
+      if (guestEl) guestEl.hidden = true;
+      if (memberEl) memberEl.hidden = false;
+      populateAccountHub(account);
+    } else {
+      if (guestEl) guestEl.hidden = false;
+      if (memberEl) memberEl.hidden = true;
+    }
+  }
+
+  /** Fill all hub fields from the account record. */
+  function populateAccountHub(account) {
+    if (!account) return;
+
+    /* Avatar */
+    var avatarEl = document.getElementById('hubAvatarPreview');
+    if (avatarEl) {
+      if (account.avatar) {
+        avatarEl.innerHTML = '<img src="' + esc(account.avatar) + '" alt="' + esc(account.name) + '" style="width:100%;height:100%;object-fit:cover;">';
+      } else {
+        var parts = (account.name || 'NL').trim().split(/\s+/);
+        var initials = (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+        avatarEl.textContent = initials;
+      }
+    }
+    var removeBtn = document.getElementById('hubRemoveAvatarBtn');
+    if (removeBtn) removeBtn.hidden = !account.avatar;
+
+    /* Identity summary */
+    var nameEl = document.getElementById('hubDisplayName');
+    if (nameEl) nameEl.textContent = account.name || '';
+
+    var emailEl = document.getElementById('hubDisplayEmail');
+    if (emailEl) emailEl.textContent = account.email || '';
+
+    var verifiedBadge = document.getElementById('hubVerifiedBadge');
+    if (verifiedBadge) {
+      verifiedBadge.textContent = account.verified ? t('profile_verified') : t('profile_unverified');
+      verifiedBadge.classList.toggle('unverified', !account.verified);
+    }
+
+    var emailVerBadge = document.getElementById('hubEmailVerifiedBadge');
+    if (emailVerBadge) {
+      emailVerBadge.textContent = account.verified ? ('✓ ' + t('profile_verified')) : t('profile_unverified');
+      emailVerBadge.classList.toggle('unverified', !account.verified);
+    }
+
+    /* Stats */
+    var statCart   = document.getElementById('hubStatCart');
+    var statWish   = document.getElementById('hubStatWish');
+    var statOrders = document.getElementById('hubStatOrders');
+    if (statCart)   statCart.textContent   = String(cartQuantity());
+    if (statWish)   statWish.textContent   = String(state.wishlist.length);
+    if (statOrders) statOrders.textContent = String(Array.isArray(account.orders) ? account.orders.length : 0);
+
+    /* Header avatar pill sync */
+    $$('[data-account-avatar]').forEach(function (avatarNode) {
+      if (account.avatar) {
+        var firstName = (account.name || '').trim().split(/\s+/)[0];
+        avatarNode.innerHTML = '<img src="' + esc(account.avatar) + '" alt="' + esc(firstName) + '" style="width:100%;height:100%;object-fit:cover;">';
+      } else {
+        var parts2 = (account.name || 'N').trim().split(/\s+/);
+        var init2 = (parts2[0][0] + (parts2[1] ? parts2[1][0] : '')).toUpperCase();
+        avatarNode.textContent = init2;
+      }
+    });
+
+    /* Form fields */
+    var hubFullName = document.getElementById('hubFullName');
+    if (hubFullName) hubFullName.value = account.name || '';
+
+    var hubPhone = document.getElementById('hubPhone');
+    if (hubPhone) hubPhone.value = account.phone || '';
+
+    var hubEmail = document.getElementById('hubEmail');
+    if (hubEmail) hubEmail.value = account.email || '';
+
+    var hubGov = document.getElementById('hubGov');
+    if (hubGov) hubGov.value = account.governorate || '';
+
+    var hubCity = document.getElementById('hubCity');
+    if (hubCity) hubCity.value = account.city || '';
+
+    var hubStreet = document.getElementById('hubStreet');
+    if (hubStreet) hubStreet.value = account.street || (account.address || '');
+
+    var hubBuilding = document.getElementById('hubBuilding');
+    if (hubBuilding) hubBuilding.value = account.building || '';
+
+    var hubFloor = document.getElementById('hubFloor');
+    if (hubFloor && account.lastFloor != null) hubFloor.value = String(account.lastFloor);
+
+    var hubApartment = document.getElementById('hubApartment');
+    if (hubApartment) hubApartment.value = account.apartment || '';
+  }
+
+  /**
+   * Handle the hub avatar upload: compress → canvas → save → sync.
+   */
+  function handleHubAvatarUpload(event) {
+    var input = event.target;
+    if (!input || !input.files || !input.files[0]) return;
+    var file = input.files[0];
+    compressImage(file, 256, 0.85).then(function (dataUrl) {
+      var account = currentAccount();
+      if (!account) return;
+      account.avatar = dataUrl;
+      account.avatarUrl = dataUrl; // keep avatarUrl in sync for header pill
+      saveAccounts();
+      populateAccountHub(account);
+      updateAccountLabel();
+      showToast(t('avatar_saved'));
+    }).catch(function () {
+      showToast(t('avatar_failed'));
+    });
+    input.value = '';
+  }
+
+  /** Handle hub avatar removal. */
+  function handleHubAvatarRemove() {
+    var account = currentAccount();
+    if (!account) return;
+    account.avatar    = '';
+    account.avatarUrl = '';
+    saveAccounts();
+    populateAccountHub(account);
+    updateAccountLabel();
+    showToast(t('avatar_removed'));
+  }
+
+  /** Hub sign-out button on account.html */
+  function handleHubSignOut() {
+    state.sessionId = '';
+    state.pendingVerify = null;
+    state.hubTab = 'profile';
+    try { window.localStorage.removeItem(STORE_KEYS.session); } catch (e) { /* ignore */ }
+    updateAccountLabel();
+    syncAccountHubPage();
+    showToast(t('signed_out'));
+  }
+
+  /** Validate & save hub profile form. */
+  function handleHubSave(event) {
+    event.preventDefault();
+    var account = currentAccount();
+    if (!account) return;
+
+    /* Clear previous errors */
+    ['hubFullName','hubPhone','hubGov','hubCity','hubStreet','hubBuilding','hubFloor','hubApartment'].forEach(function (id) {
+      var errEl = document.getElementById('err-' + id);
+      var inputEl = document.getElementById(id);
+      if (errEl) errEl.textContent = '';
+      if (inputEl) inputEl.classList.remove('invalid');
+    });
+
+    var fullName  = (document.getElementById('hubFullName')  || {value:''}).value.trim();
+    var phone     = (document.getElementById('hubPhone')     || {value:''}).value.trim();
+    var gov       = (document.getElementById('hubGov')       || {value:''}).value;
+    var city      = (document.getElementById('hubCity')      || {value:''}).value.trim();
+    var street    = (document.getElementById('hubStreet')    || {value:''}).value.trim();
+    var building  = (document.getElementById('hubBuilding')  || {value:''}).value.trim();
+    var floor     = (document.getElementById('hubFloor')     || {value:''}).value;
+    var apartment = (document.getElementById('hubApartment') || {value:''}).value.trim();
+
+    var valid = true;
+
+    /* Validate full name */
+    if (!isName(fullName)) {
+      var errName = document.getElementById('err-hubFullName');
+      var inpName = document.getElementById('hubFullName');
+      if (errName) errName.textContent = t('err_name');
+      if (inpName) inpName.classList.add('invalid');
+      valid = false;
+    }
+
+    /* Validate phone (required) */
+    if (!phone || !isEgyptianPhone(phone)) {
+      var errPhone = document.getElementById('err-hubPhone');
+      var inpPhone = document.getElementById('hubPhone');
+      if (errPhone) errPhone.textContent = t('err_phone');
+      if (inpPhone) inpPhone.classList.add('invalid');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    /* Persist to account */
+    var nameParts  = fullName.split(/\s+/);
+    account.name       = fullName;
+    account.firstName  = nameParts[0] || '';
+    account.lastName   = nameParts.slice(1).join(' ');
+    account.phone      = normalizePhone(phone);
+    account.governorate = gov;
+    account.city       = city;
+    account.street     = street;
+    account.building   = building;
+    account.apartment  = apartment;
+    account.address    = [street, building, city].filter(Boolean).join(', ');
+    if (floor) account.lastFloor = floor;
+
+    saveAccounts();
+    prefillCheckout();
+    updateAccountLabel();
+    populateAccountHub(account);
+
+    /* Bilingual toast */
+    var msg = state.lang === 'ar' ? 'تم تحديث بيانات الحساب' : 'Profile details updated';
+    showToast(msg);
+  }
+
+  /** Wire up all hub-page events (called after DOM ready). */
+  function initAccountHubPage() {
+    var avatarInput   = document.getElementById('hubAvatarInput');
+    var removeBtn     = document.getElementById('hubRemoveAvatarBtn');
+    var signoutBtn    = document.getElementById('hubSignoutBtn');
+    var editForm      = document.getElementById('hubEditForm');
+
+    if (avatarInput)  avatarInput.addEventListener('change',  handleHubAvatarUpload);
+    if (removeBtn)    removeBtn.addEventListener('click',     handleHubAvatarRemove);
+    if (signoutBtn)   signoutBtn.addEventListener('click',    handleHubSignOut);
+    if (editForm)     editForm.addEventListener('submit',     handleHubSave);
+
+    /* Initial render */
+    syncAccountHubPage();
+  }
+
+  /* Run hub init after the global init() completes */
+  (function () {
+    function runHubInit() {
+      /* Only wire up if we're on the account page */
+      if (!document.getElementById('accountHubGuest') && !document.getElementById('accountHubMember')) return;
+      initAccountHubPage();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runHubInit);
+    } else {
+      runHubInit();
+    }
+  }());
+
+  /* ------------------------------------------------------------------------
+     Payment Hub Page (payment.html)
+     ------------------------------------------------------------------------ */
+
+  function getPaymentStorageKey() {
+    var account = currentAccount();
+    return 'nalam_payment_hub_v1:' + (account && account.id ? account.id : 'guest');
+  }
+
+  function loadPaymentState() {
+    var saved = readJSON(getPaymentStorageKey(), null);
+    if (!saved || typeof saved !== 'object') {
+      return {
+        method: 'InstaPay',
+        step: 1,
+        ref: '',
+        amount: '',
+        messages: []
+      };
+    }
+    return {
+      method: saved.method === 'Mobile Wallet' ? 'Mobile Wallet' : 'InstaPay',
+      step: Math.min(4, Math.max(1, Number(saved.step) || 1)),
+      ref: typeof saved.ref === 'string' ? saved.ref : '',
+      amount: saved.amount !== undefined && saved.amount !== null ? String(saved.amount) : '',
+      messages: Array.isArray(saved.messages) ? saved.messages : []
+    };
+  }
+
+  function savePaymentState(payState) {
+    writeJSON(getPaymentStorageKey(), payState);
+  }
+
+  function formatChatTime(ts) {
+    try {
+      return new Date(ts || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function initPaymentHubPage() {
+    var instaPanel = document.getElementById('payHubInstaPanel');
+    var walletPanel = document.getElementById('payHubWalletPanel');
+    var transferForm = document.getElementById('payTransferForm');
+    var refInput = document.getElementById('payTransferRef');
+    var amountInput = document.getElementById('payTransferAmount');
+    var statusText = document.getElementById('payStatusText');
+    var progressFill = document.getElementById('payProgressFill');
+    var chatLocked = document.getElementById('payChatLocked');
+    var chatUnlocked = document.getElementById('payChatUnlocked');
+    var chatMessages = document.getElementById('payChatMessages');
+    var chatForm = document.getElementById('payChatForm');
+    var chatSender = document.getElementById('payChatSender');
+    var chatInput = document.getElementById('payChatInput');
+
+    if (!instaPanel && !transferForm && !progressFill) return;
+
+    var payState = loadPaymentState();
+
+    var STEP_META = {
+      1: { width: '25%', label: 'Step 1 of 4 — Awaiting Your Transfer' },
+      2: { width: '33%', label: 'Step 2 of 4 — Transfer Sent' },
+      3: { width: '66%', label: 'Step 3 of 4 — Admin Review' },
+      4: { width: '100%', label: 'Step 4 of 4 — Payment Confirmed by Admin \u2713' }
+    };
+
+    function renderMethod(method) {
+      payState.method = method === 'Mobile Wallet' ? 'Mobile Wallet' : 'InstaPay';
+      $$('[data-pay-hub-btn]').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-pay-hub-btn') === payState.method);
+      });
+      if (instaPanel) instaPanel.style.display = payState.method === 'InstaPay' ? '' : 'none';
+      if (walletPanel) walletPanel.style.display = payState.method === 'Mobile Wallet' ? '' : 'none';
+    }
+
+    function renderChatMessages() {
+      if (!chatMessages) return;
+      chatMessages.innerHTML = '';
+      payState.messages.forEach(function (msg) {
+        var bubble = document.createElement('div');
+        var role = msg.sender === 'admin' ? 'admin' : 'client';
+        bubble.className = 'chat-bubble ' + role;
+
+        var body = document.createElement('span');
+        body.textContent = msg.text || '';
+        bubble.appendChild(body);
+
+        var meta = document.createElement('span');
+        meta.className = 'chat-meta';
+        var who = role === 'admin' ? 'Nalam Admin' : 'Client';
+        meta.textContent = who + (msg.time ? ' \u2022 ' + msg.time : '');
+        bubble.appendChild(meta);
+
+        chatMessages.appendChild(bubble);
+      });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function renderProgress(step) {
+      var clamped = Math.min(4, Math.max(1, Number(step) || 1));
+      payState.step = clamped;
+      var info = STEP_META[clamped];
+
+      if (progressFill) progressFill.style.width = info.width;
+      if (statusText) statusText.textContent = info.label;
+
+      $$('[data-pay-step]').forEach(function (el) {
+        var num = Number(el.getAttribute('data-pay-step'));
+        el.classList.remove('current', 'completed', 'done');
+        if (clamped === 4) {
+          el.classList.add('completed');
+        } else if (num < clamped) {
+          el.classList.add('completed');
+        } else if (num === clamped) {
+          el.classList.add('current');
+        }
+      });
+
+      var isConfirmed = clamped >= 4;
+      if (chatLocked) chatLocked.style.display = isConfirmed ? 'none' : '';
+      if (chatUnlocked) chatUnlocked.style.display = isConfirmed ? '' : 'none';
+
+      if (isConfirmed && payState.messages.length === 0) {
+        payState.messages.push({
+          sender: 'admin',
+          text: 'Payment confirmed! Welcome to Nalam Engineering follow-up. Share your preferred site measurement date, floor access notes, or finish preferences here.',
+          time: formatChatTime(Date.now())
+        });
+        savePaymentState(payState);
+      }
+
+      if (isConfirmed) {
+        renderChatMessages();
+      }
+    }
+
+    /* Payment Method Toggle */
+    $$('[data-pay-hub-btn]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        renderMethod(btn.getAttribute('data-pay-hub-btn'));
+        savePaymentState(payState);
+      });
+    });
+
+    /* Copy Handle / Wallet Number */
+    $$('[data-copy-text]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy-text');
+        if (text) copyText(text);
+      });
+    });
+
+    /* Transfer Reference Form */
+    if (refInput && payState.ref) refInput.value = payState.ref;
+    if (amountInput && payState.amount) amountInput.value = payState.amount;
+
+    if (transferForm) {
+      transferForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var refVal = refInput ? refInput.value.trim() : '';
+        var amountVal = amountInput ? amountInput.value.trim() : '';
+        if (!refVal) {
+          if (refInput) refInput.focus();
+          showToast('Please enter your transfer reference or sender phone.');
+          return;
+        }
+        payState.ref = refVal;
+        payState.amount = amountVal;
+        if (payState.step < 2) payState.step = 2;
+        savePaymentState(payState);
+        renderProgress(payState.step);
+        showToast('Transfer reference submitted for admin review.');
+      });
+    }
+
+    /* Admin Verification Buttons */
+    $$('[data-admin-set-step]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextStep = Number(btn.getAttribute('data-admin-set-step'));
+        if (!nextStep) return;
+        renderProgress(nextStep);
+        savePaymentState(payState);
+        showToast(STEP_META[payState.step].label);
+      });
+    });
+
+    /* Unlocked Follow-Up Chat */
+    if (chatForm) {
+      chatForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var text = chatInput ? chatInput.value.trim() : '';
+        if (!text) return;
+        var sender = chatSender && chatSender.value === 'admin' ? 'admin' : 'client';
+        payState.messages.push({
+          sender: sender,
+          text: text,
+          time: formatChatTime(Date.now())
+        });
+        savePaymentState(payState);
+        renderChatMessages();
+        if (chatInput) chatInput.value = '';
+      });
+    }
+
+    renderMethod(payState.method);
+    renderProgress(payState.step);
+  }
+
+  (function () {
+    function runPaymentInit() {
+      initPaymentHubPage();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runPaymentInit);
+    } else {
+      runPaymentInit();
+    }
+  }());
 })();
 
 

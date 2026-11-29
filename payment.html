@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment &amp; Order Progress — Nalam New Cairo</title>
+  <meta name="description" content="Pay via InstaPay or Mobile Wallet, track Nalam admin payment confirmation, and message your engineer for project follow-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nalam — Kitchen &amp; Dressing Room">
+  <meta property="og:title" content="Payment &amp; Order Progress — Nalam New Cairo">
+  <meta property="og:description" content="Official Nalam InstaPay &amp; Mobile Wallet payment hub with live admin confirmation progress and client follow-up messaging.">
+  <meta property="og:image" content="assets/room-furnished.jpg">
+  <meta property="og:url" content="https://nalam.eg/payment.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Meta Pixel Code (Replace YOUR_PIXEL_ID_HERE with your live Meta Pixel ID) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    // Replace 'YOUR_PIXEL_ID_HERE' below with your actual 15-16 digit Meta Pixel ID
+    fbq('init', 'YOUR_PIXEL_ID_HERE');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" alt=""
+         src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID_HERE&amp;ev=PageView&amp;noscript=1">
+  </noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="announcement">
+      <div class="container announcement-inner">
+        <span class="announcement-dot" aria-hidden="true"></span>
+        <span data-i18n="announcement_text"><strong>Flat 5,000 EGP</strong> delivery &amp; professional installation across Cairo &amp; Giza.</span>
+        <span class="desktop-only" aria-hidden="true">•</span>
+        <a href="Index.html#delivery" class="announcement-link" data-i18n="announcement_link">See the delivery promise</a>
+      </div>
+    </div>
+    <div class="container header-inner">
+      <div class="header-start">
+        <button type="button" class="menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <a href="#top" class="brand-lockup" aria-label="Nalam home">
+          <img src="assets/logo.png" alt="Nalam — Kitchen &amp; Dressing Room" class="brand-logo" width="433" height="220">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <img src="assets/Slogan.png" alt="Your Zone Is Glam" class="brand-slogan-img">
+        </a>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#showcase" class="active" data-nav="showcase" data-i18n="nav_showcase">Showcase</a></li>
+          <li><a href="#stages" data-nav="stages" data-i18n="nav_stages">Our Stages</a></li>
+          <li><a href="#catalogue" data-nav="catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
+          <li><a href="#materials" data-nav="materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
+          <li><a href="contact.html" data-nav="contact" data-i18n="nav_contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+<button type="button" class="icon-btn header-wishlist-btn" data-open-wishlist aria-label="Open wishlist">
+  <span class="headerwish" aria-hidden="true">
+    <svg class="icon Icon-wish" width="16" height="16" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+  </span>
+  <span class="badge-count" data-wish-badge>0</span>
+</button>
+<button type="button" class="icon-btn header-shop-btn" data-open-cart aria-label="Open shopping cart">
+          <span class="headershop" aria-hidden="true">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </span>
+          <span class="badge-count" data-cart-badge>0</span>
+        </button>
+        <div class="header-account-wrap" data-account-wrap>
+          <button type="button" class="icon-btn header-auth-btn" data-open-auth aria-label="Open account" aria-expanded="false">
+            <span class="header-avatar" data-account-avatar aria-hidden="true">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </span>
+            <span class="icon-btn-label" data-account-label>Sign In</span>
+          </button>
+
+          <div class="account-dropdown" id="accountDropdown" role="menu" hidden>
+            <button type="button" class="account-dropdown-item" data-account-nav="hub" role="menuitem">
+              Account Hub
+            </button>
+            <button type="button" class="account-dropdown-item" data-account-nav="orders" role="menuitem">
+              My Orders & Payments
+            </button>
+            <div class="account-dropdown-divider"></div>
+            <button type="button" class="account-dropdown-item is-danger" data-account-logout role="menuitem">
+              Sign Out
+            </button>
+          </div>
+        </div>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+          <span data-i18n="lang_btn">عربي</span>
+        </button>
+        <a href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer" class="btn btn-wa header-wa" data-i18n="nav_wa">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <img src="assets/logo.png" alt="Nalam" width="433" height="220">
+      <button type="button" class="drawer-close" id="mobileDrawerCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <nav aria-label="Mobile primary navigation">
+      <ul class="mobile-drawer-links">
+        <li><a href="#showcase" data-i18n="nav_showcase">Showcase</a></li>
+        <li><a href="#stages" data-i18n="nav_stages">Our Stages</a></li>
+        <li><a href="#catalogue" data-i18n="nav_catalogue">Catalogue</a></li>
+        <li><a href="#materials" data-i18n="nav_materials">Materials &amp; Hardware</a></li>
+        <li><a href="#delivery" data-i18n="nav_delivery">Delivery Promise</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-drawer-actions">
+      <button type="button" class="btn btn-outline btn-block" data-open-auth>
+        <span data-account-label>Sign In</span>
+      </button>
+      <button type="button" class="btn btn-outline btn-block" data-open-wishlist>
+        <span data-i18n="nav_wishlist">Wishlist</span>
+      </button>
+      <a href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-block" data-i18n="nav_wa">WhatsApp</a>
+    </div>
+    <div class="mobile-drawer-meta">
+      <a href="tel:+201132284750" dir="ltr">+20 11 32284750</a>
+      <span data-config-hours>Daily: 11:00 AM – 8:00 PM (Showroom &amp; Consultations)</span>
+    </div>
+  </aside>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">OFFICIAL PAYMENT &amp; FOLLOW-UP PORTAL</div>
+      <h1 class="section-title">Payment &amp; Live Confirmation</h1>
+      <p class="section-subtitle" style="max-width:680px;">Select InstaPay or Mobile Wallet to reveal transfer details, submit your receipt reference, track admin confirmation, and unlock direct follow-up messaging.</p>
+    </div>
+  </section>
+
+      <div class="hub-grid">
+        <!-- Left: Payment Method Buttons & Details -->
+        <div class="hub-card">
+          <div class="eyebrow" style="margin-bottom:0;">1. Select Payment Method</div>
+          <div class="pay-toggle-buttons">
+            <button type="button" class="pay-big-btn active" data-pay-hub-btn="InstaPay">
+              <strong>InstaPay</strong>
+              <span>Instant Bank Transfer (Click for details)</span>
+            </button>
+            <button type="button" class="pay-big-btn" data-pay-hub-btn="Mobile Wallet">
+              <strong>Mobile Wallet</strong>
+              <span>Vodafone / Orange / Etisalat Cash</span>
+            </button>
+          </div>
+
+          <!-- InstaPay Details Panel -->
+          <div class="pay-detail-drawer" id="payHubInstaPanel">
+            <h3 class="serif" style="font-size:1.45rem;">Official Nalam InstaPay Details</h3>
+            <div class="pay-cred-row">
+              <div><small style="display:block;font-size:0.72rem;color:var(--stone-muted);">InstaPay Address (IPA)</small><code dir="ltr">nalam@instapay</code></div>
+              <button type="button" class="copy-btn" data-copy-text="nalam@instapay">Copy</button>
+            </div>
+            <div class="pay-cred-row">
+              <div><small style="display:block;font-size:0.72rem;color:var(--stone-muted);">Beneficiary Name</small><strong>Nalam Kitchen &amp; Dressing Room</strong></div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--stone-muted);">Open your Egyptian bank or InstaPay app, send the agreed deposit or order total to <strong>nalam@instapay</strong>, then enter your transaction reference below.</p>
+          </div>
+
+          <!-- Mobile Wallet Details Panel -->
+          <div class="pay-detail-drawer" id="payHubWalletPanel" style="display:none;">
+            <h3 class="serif" style="font-size:1.45rem;">Official Nalam Mobile Wallet Details</h3>
+            <div class="pay-cred-row">
+              <div><small style="display:block;font-size:0.72rem;color:var(--stone-muted);">Mobile Wallet Number</small><code dir="ltr">011 32284750</code></div>
+              <button type="button" class="copy-btn" data-copy-text="01132284750">Copy</button>
+            </div>
+            <div class="pay-cred-row">
+              <div><small style="display:block;font-size:0.72rem;color:var(--stone-muted);">Supported Wallets</small><strong>Vodafone Cash • Orange Cash • Etisalat Cash • WE Pay</strong></div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--stone-muted);">Transfer from any Egyptian mobile wallet to <strong>011 32284750</strong>, keep your SMS confirmation number, and submit it below for admin verification.</p>
+          </div>
+
+          <!-- Submit Transfer Reference Form -->
+          <form id="payTransferForm" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:0.25rem;">
+            <div class="form-group">
+              <label for="payTransferRef">Transfer Reference / Sender Phone *</label>
+              <input id="payTransferRef" type="text" required dir="ltr" placeholder="e.g. IPN-948201 or 010...">
+            </div>
+            <div class="form-group">
+              <label for="payTransferAmount">Amount Sent (EGP)</label>
+              <input id="payTransferAmount" type="number" min="0" dir="ltr" placeholder="e.g. 25000">
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-gold" style="width:100%;">Submit Transfer for Admin Confirmation</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Payment Progress Window & Client-Admin Follow-Up Messaging -->
+        <div class="hub-card">
+          <div class="eyebrow" style="margin-bottom:0;">2. Live Payment Progress Window</div>
+          <div style="font-weight:700;font-size:0.94rem;color:var(--charcoal);" id="payStatusText">Step 1 of 4 — Awaiting Your Transfer</div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="payProgressFill"></div></div>
+
+          <div class="progress-steps">
+            <div class="progress-step current" data-pay-step="1"><div class="progress-step-num">1</div><span>Order Placed</span></div>
+            <div class="progress-step" data-pay-step="2"><div class="progress-step-num">2</div><span>Transfer Sent</span></div>
+            <div class="progress-step" data-pay-step="3"><div class="progress-step-num">3</div><span>Admin Review</span></div>
+            <div class="progress-step" data-pay-step="4"><div class="progress-step-num">&#10003;</div><span>Confirmed</span></div>
+          </div>
+
+          <!-- Admin Confirmation Controls (For Testing / Staff Verification) -->
+          <div class="admin-control-bar">
+            <small>Admin Verification Panel (Updates progress once actual funds are received)</small>
+            <div class="admin-btn-row">
+              <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#FAF8F4;border-color:rgba(255,255,255,0.25);" data-admin-set-step="2">Mark Sent</button>
+              <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.1);color:#FAF8F4;border-color:rgba(255,255,255,0.25);" data-admin-set-step="3">Mark Reviewing</button>
+              <button type="button" class="btn btn-wa" data-admin-set-step="4">Confirm Money Received &#10003;</button>
+            </div>
+          </div>
+
+          <!-- Follow-Up Messaging Section (Unlocks when Payment is Confirmed) -->
+          <div class="eyebrow" style="margin-bottom:0;margin-top:0.35rem;">3. Client &amp; Admin Follow-Up Messages</div>
+          <div class="chat-locked-banner" id="payChatLocked">
+            &#128274; Direct follow-up messaging with Nalam Admins &amp; Engineers unlocks automatically as soon as your payment is confirmed above.
+          </div>
+
+          <div class="chat-window" id="payChatUnlocked" style="display:none;">
+            <div class="chat-messages" id="payChatMessages"></div>
+            <form class="chat-compose" id="payChatForm">
+              <select id="payChatSender" style="padding:0.55rem 0.75rem;border-radius:999px;border:1px solid rgba(181,172,160,0.85);background:#FFF;font-size:0.78rem;">
+                <option value="client">Send as Client</option>
+                <option value="admin">Send as Nalam Admin</option>
+              </select>
+              <input id="payChatInput" type="text" placeholder="Write a follow-up message (measurements, delivery date, finishes)..." required>
+              <button type="submit" class="btn btn-primary" style="padding:0.62rem 1.1rem;">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+ <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-light.png" alt="Nalam — Kitchen &amp; Dressing Room" class="footer-logo" width="433" height="220">
+        <p class="footer-desc" data-i18n="footer_desc">Custom kitchens, dressing rooms and bespoke furniture, designed and built in New Cairo with certified materials, professional installation and a five-year warranty.</p>
+        <div class="footer-badges">
+          <span class="footer-badge" data-i18n="footer_badge_1">5-Year Warranty</span>
+          <span class="footer-badge" data-i18n="footer_badge_2">Flat 5,000 EGP Delivery</span>
+          <span class="footer-badge" data-i18n="footer_badge_3">InstaPay &amp; Wallet</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_explore">Explore</h4>
+        <div class="footer-links">
+          <a href="Index.html#showcase" data-i18n="nav_showcase">Showcase</a>
+          <a href="Index.html#stages" data-i18n="nav_stages">Our Stages</a>
+          <a href="Index.html#catalogue" data-i18n="nav_catalogue">Catalogue</a>
+          <a href="Index.html#materials" data-i18n="nav_materials">Materials &amp; Hardware</a>
+          <a href="Index.html#delivery" data-i18n="nav_delivery">Delivery Promise</a>
+          <a href="Index.html#faq" data-i18n="footer_faq">FAQs</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_visit">Visit &amp; Contact</h4>
+        <div class="footer-links">
+          <a href="contact.html" data-i18n="nav_contact">Contact Us</a>
+          <a href="tel:+201132284750" dir="ltr" class="tel-link">+20 11 32284750</a>
+          <a href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://www.instagram.com/nalam.kitchen.dressingroom/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/Nalam.KnD" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="contact.html" data-i18n="footer_showroom_page">Showroom &amp; Directions</a>
+        </div>
+        <p class="footer-hours" data-i18n="footer_hours">Daily: 11:00 AM – 8:00 PM<br>Fifth Settlement, New Cairo</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-i18n="footer_copyright_prefix">Nalam Kitchen &amp; Dressing Room.</span> <span id="footerYear">2026</span> · <span data-i18n="footer_copyright_suffix">All rights reserved.</span></span>
+      <div class="footer-bottom-links">
+        <a href="index.html#catalogue" data-i18n="footer_shop">Shop the collection</a>
+        <a href="tel:+201132284750" dir="ltr">+20 11 32284750</a>
+        <a href="#top" data-i18n="footer_back_top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="authModalBackdrop">
+    <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="modal-close" data-close-auth aria-label="Close account window">&times;</button>
+      <div class="auth-visual">
+        <img src="assets/Sign up.png" alt="Nalam bedroom and dressing room" class="auth-visual-bg" width="1280" height="720" loading="lazy">
+        <div class="auth-visual-content">
+          <div>
+            <h3 data-i18n="auth_visual_title">Your home, considered.</h3>
+            <p data-i18n="auth_visual_desc">One account for your orders, delivery details and warranty record — kept quietly on this device.</p>
+            <div class="auth-benefits">
+              <span class="auth-benefit" data-i18n="auth_benefit_1">Resume your cart exactly where you left it</span>
+              <span class="auth-benefit" data-i18n="auth_benefit_2">Keep your delivery and floor details ready</span>
+              <span class="auth-benefit" data-i18n="auth_benefit_3">Access your order history and warranty record</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-content">
+        <div class="auth-mobile-logo"><img src="assets/Sign up.png" alt="Nalam" width="433" height="220"></div>
+
+        <div id="authForms">
+          <div class="auth-heading">
+            <h2 id="authTitle" data-i18n="auth_title">Welcome back.</h2>
+            <p id="authSubtitle" data-i18n="auth_subtitle">Sign in to confirm your order and keep your details in one place.</p>
+          </div>
+          <div class="auth-tabs" role="tablist" aria-label="Account access">
+            <button type="button" class="auth-tab active" id="signInTab" role="tab" aria-selected="true" aria-controls="signInForm" data-auth-tab="signin" data-i18n="auth_tab_signin">Sign In</button>
+            <button type="button" class="auth-tab" id="signUpTab" role="tab" aria-selected="false" aria-controls="signUpForm" data-auth-tab="signup" data-i18n="auth_tab_signup">Create Account</button>
+          </div>
+          <div class="auth-banner" id="authBanner" role="status"></div>
+
+          <form class="auth-form" id="signInForm" novalidate>
+            <div class="form-field full">
+              <label for="signInEmail" data-i18n="auth_email">Email address</label>
+              <input type="email" id="signInEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <span class="field-error" data-error-for="signInEmail"></span>
+            </div>
+            <div class="form-field full">
+              <label for="signInPassword" data-i18n="auth_password">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="signInPassword" name="password" autocomplete="current-password" placeholder="Your password" required>
+                <button type="button" class="toggle-pass" data-toggle-password="signInPassword" aria-label="Show password">Show</button>
+              </div>
+              <span class="field-error" data-error-for="signInPassword"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block full" data-i18n="auth_signin_cta">Sign In &amp; Continue</button>
+            <p class="auth-footnote full" data-i18n="auth_footnote">This showroom website keeps accounts locally on your device. Your password is hashed before storage; never reuse a sensitive password.</p>
+            <div class="auth-support">
+              <span data-i18n="auth_support">Need help with your account?</span>
+              <a href="https://wa.me/201132284750" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </form>
+
+          <form class="auth-form" id="signUpForm" novalidate hidden>
+            <div class="form-field full">
+              <label for="signUpName" data-i18n="auth_name">Full name</label>
+              <input type="text" id="signUpName" name="name" autocomplete="name" placeholder="Your full name" required>
+              <span class="field-error" data-error-for="signUpName"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpPhone" data-i18n="auth_phone">Phone number</label>
+              <input type="tel" id="signUpPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="01X XXXX XXXX" dir="ltr" required>
+              <span class="field-error" data-error-for="signUpPhone"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpGov" data-i18n="auth_gov">Governorate</label>
+              <select id="signUpGov" name="governorate" required>
+                <option value="" data-i18n="form_select">Select…</option>
+                <option value="Cairo" data-i18n="gov_cairo">Cairo</option>
+                <option value="Giza" data-i18n="gov_giza">Giza</option>
+                <option value="Other" data-i18n="gov_other">(Other)</option>
+              </select>
+              <span class="field-error" data-error-for="signUpGov"></span>
+            </div>
+            <div class="form-field full">
+              <label for="signUpCity" data-i18n="auth_city">City / District</label>
+              <input type="text" id="signUpCity" name="city" autocomplete="address-level2" placeholder="New Cairo" required>
+              <span class="field-error" data-error-for="signUpCity"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpStreet" data-i18n="auth_street">Street address</label>
+              <input type="text" id="signUpStreet" name="street" autocomplete="address-line1" placeholder="Street name and number" required>
+              <span class="field-error" data-error-for="signUpStreet"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpBuilding" data-i18n="auth_building">Building / House number</label>
+              <input type="text" id="signUpBuilding" name="building" placeholder="Building / house number" required>
+              <span class="field-error" data-error-for="signUpBuilding"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpFloor" data-i18n="auth_floor">Floor number</label>
+              <select id="signUpFloor" name="floor" required>
+                <option value="" data-i18n="form_select">Select…</option>
+                <option value="0">Ground floor</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="higher" data-i18n="floor_higher">Higher</option>
+              </select>
+              <span class="field-error" data-error-for="signUpFloor"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpApartment" data-i18n="auth_apartment">Apartment number</label>
+              <input type="text" id="signUpApartment" name="apartment" placeholder="Apartment / unit number" inputmode="numeric">
+              <span class="field-error" data-error-for="signUpApartment"></span>
+            </div>
+            <div class="form-field full">
+              <label for="signUpEmail" data-i18n="auth_email">Email address</label>
+              <input type="email" id="signUpEmail" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <span class="field-error" data-error-for="signUpEmail"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpPassword" data-i18n="auth_password">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="signUpPassword" name="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8">
+                <button type="button" class="toggle-pass" data-toggle-password="signUpPassword" aria-label="Show password">Show</button>
+              </div>
+              <div class="password-meter"><span id="passwordMeter"></span></div>
+              <span class="field-error" data-error-for="signUpPassword"></span>
+            </div>
+            <div class="form-field">
+              <label for="signUpConfirm" data-i18n="auth_confirm">Confirm password</label>
+              <div class="input-wrap">
+                <input type="password" id="signUpConfirm" name="confirm" autocomplete="new-password" placeholder="Repeat password" required>
+                <button type="button" class="toggle-pass" data-toggle-password="signUpConfirm" aria-label="Show password">Show</button>
+              </div>
+              <span class="field-error" data-error-for="signUpConfirm"></span>
+            </div>
+            <div class="form-field full terms-field">
+              <div class="terms-row">
+                <label class="terms-check">
+                  <input type="checkbox" id="signUpTerms" name="terms" required>
+                  <span class="terms-text" data-i18n="auth_terms_label">I agree to the</span>
+                </label>
+                <button type="button" class="terms-link" data-open-terms data-i18n="auth_terms_link">Terms &amp; Services</button>
+              </div>
+              <span class="field-error" data-error-for="signUpTerms"></span>
+            </div>
+            <button type="submit" class="btn btn-gold btn-block full" data-i18n="auth_signup_cta">Create Account</button>
+            <p class="auth-footnote full" data-i18n="auth_signup_note">By creating an account you agree to be contacted about your orders and consultations. No card details are stored.</p>
+            <div class="auth-support">
+              <span data-i18n="auth_support">Need help with your account?</span>
+              <a href="tel:+201132284750" dir="ltr">+20 11 32284750</a>
+            </div>
+          </form>
+        </div>
+
+        <div id="verifyPanel" hidden>
+          <div class="auth-heading">
+            <h2 data-i18n="verify_title">Verify your email.</h2>
+            <p data-i18n="verify_desc">We generated a 6-digit code for your account. Enter it below to activate and sign in.</p>
+          </div>
+          <div class="auth-banner" id="verifyBanner" role="status"></div>
+          <form class="auth-form" id="verifyForm" novalidate>
+            <div class="form-field full">
+              <label for="verifyCode" data-i18n="verify_code_label">6-digit code</label>
+              <input type="text" id="verifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" dir="ltr" required>
+              <span class="field-error" data-error-for="verifyCode"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block full" data-i18n="verify_btn">Verify &amp; Activate</button>
+            <button type="button" class="btn btn-ghost btn-block full" id="resendCodeBtn" data-i18n="verify_resend">Resend Code</button>
+            <p class="auth-footnote full" data-i18n="verify_demo_note">Demo mode — your code is shown below for testing.</p>
+            <div class="verify-demo-code" id="verifyDemoCode" dir="ltr"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="terms-panel">
+      <button type="button" class="modal-close" data-close-terms aria-label="Close terms">&times;</button>
+      <div class="terms-body">
+        <div class="terms-head">
+          <div class="eyebrow" data-i18n="terms_eyebrow">NALAM</div>
+          <h2 id="termsTitle" data-i18n="terms_title">Terms &amp; Services</h2>
+          <p class="terms-intro" data-i18n="terms_intro">By creating an account and placing an order, you agree to the following terms.</p>
+        </div>
+        <section class="terms-section">
+          <h3 data-i18n="terms_lead_title">1. Custom manufacturing &amp; lead times</h3>
+          <p data-i18n="terms_lead_body">Every Nalam piece is made to order. Production lead time is typically 4–8 weeks from the confirmed 3D design and deposit, depending on material availability and finishing. We confirm an estimated slot in writing before production begins.</p>
+        </section>
+        <section class="terms-section">
+          <h3 data-i18n="terms_deposit_title">2. Deposit &amp; cancellation</h3>
+          <p data-i18n="terms_deposit_body">A 60% deposit is required to start production. The deposit is refundable in full until materials are bought or cut — whichever comes first. Cancellations after production starts are non-refundable for the work already completed.</p>
+        </section>
+        <section class="terms-section">
+          <h3 data-i18n="terms_delivery_title">3. Delivery &amp; floor rules</h3>
+          <p data-i18n="terms_delivery_body">Flat-rate delivery and professional installation is 5,000 EGP across Cairo &amp; Giza, up to the 2nd floor. Floors above the 2nd, or sites without safe freight access, may incur a surcharge agreed in writing before dispatch.</p>
+        </section>
+        <section class="terms-section">
+          <h3 data-i18n="terms_warranty_title">4. Warranty scope</h3>
+          <p data-i18n="terms_warranty_body">We provide a 5-year warranty covering joinery, hardware and manufacturing defects under normal domestic use. It does not cover damage from misuse, water ingress, unauthorised modification, or normal wear of finishes.</p>
+        </section>
+        <section class="terms-section">
+          <h3 data-i18n="terms_abuse_title">5. Anti-abuse &amp; pricing protection</h3>
+          <p data-i18n="terms_abuse_body">Nalam reserves the right to refuse, limit or cancel any order or account involved in exploiting pricing, discount or checkout bugs, automation abuse, or fraudulent activity. Confirmed abuse may void refunds, deposits and warranties, and we may correct or reverse affected transactions.</p>
+        </section>
+        <div class="terms-foot">
+          <button type="button" class="btn btn-primary btn-block" data-close-terms data-i18n="terms_agree">I agree — continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Professional Checkout Cart & Wishlist Drawers -->
+  <div class="side-drawer-backdrop" id="cartBackdrop" data-close-cart></div>
+  <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title-wrap">
+        <div class="drawer-eyebrow" data-i18n="cart_eyebrow">YOUR SELECTION</div>
+        <h3 id="cartDrawerTitle" data-i18n="cart_title">Shopping cart</h3>
+        <span class="drawer-head-meta" id="cartHeadMeta">0 items · Cairo &amp; Giza delivery</span>
+      </div>
+      <button type="button" class="drawer-close" data-close-cart aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-scroll">
+      <div class="drawer-section" id="cartItemsSection">
+        <div class="drawer-section-head">
+          <h4 data-i18n="cart_items_heading">YOUR PIECES</h4>
+          <span id="cartItemsCount">0 items</span>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+
+      <div class="empty-state" id="cartEmptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">◇</div>
+        <h4 data-i18n="cart_empty_title">Your cart is still empty.</h4>
+        <p data-i18n="cart_empty_desc">Browse the collection and add a piece to begin. Delivery stays a flat 5,000 EGP whenever you are ready.</p>
+        <button type="button" class="btn btn-primary btn-sm" data-close-cart data-scroll-catalogue data-i18n="cart_empty_cta">Explore the catalogue</button>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm" novalidate hidden>
+        <div class="checkout-block">
+          <div class="checkout-step-head">
+            <h4><span aria-hidden="true">1</span><span data-i18n="checkout_step_details">Delivery details</span></h4>
+            <small data-i18n="checkout_required">All fields required</small>
+          </div>
+          <div class="checkout-fields">
+            <div class="checkout-field full">
+              <label for="checkoutName" data-i18n="checkout_name">Customer name</label>
+              <input type="text" id="checkoutName" name="customerName" autocomplete="name" placeholder="Full name" required>
+              <span class="field-error" data-error-for="checkoutName"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="checkoutPhone" data-i18n="checkout_phone">Phone number</label>
+              <input type="tel" id="checkoutPhone" name="customerPhone" autocomplete="tel" inputmode="tel" placeholder="01X XXXX XXXX" dir="ltr" required>
+              <span class="field-error" data-error-for="checkoutPhone"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="checkoutGov" data-i18n="checkout_gov">Governorate</label>
+              <select id="checkoutGov" name="governorate" required>
+                <option value="" data-i18n="form_select">Select…</option>
+                <option value="Cairo" data-i18n="gov_cairo">Cairo</option>
+                <option value="Giza" data-i18n="gov_giza">Giza</option>
+              </select>
+              <span class="field-error" data-error-for="checkoutGov"></span>
+            </div>
+            <div class="checkout-field">
+              <label for="checkoutFloor" data-i18n="checkout_floor">Floor number <span>(installation logistics)</span></label>
+              <select id="checkoutFloor" name="floor" required>
+                <option value="" data-i18n="form_select">Select…</option>
+                <option value="0" data-i18n="floor_ground">Ground floor</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="higher" data-i18n="floor_higher">Higher</option>
+              </select>
+              <span class="field-error" data-error-for="checkoutFloor"></span>
+            </div>
+          </div>
+          <div class="checkout-account-note" id="checkoutAccountNote">
+            <span data-i18n="checkout_account_required">An account is required to confirm your order. Your cart is saved and resumes after sign-in.</span>
+          </div>
+        </div>
+
+        <div class="checkout-block">
+          <div class="checkout-step-head">
+            <h4><span aria-hidden="true">2</span><span data-i18n="checkout_step_payment">Payment method</span></h4>
+            <small data-i18n="checkout_no_card">No card details collected</small>
+          </div>
+          <div class="payment-options" role="radiogroup" aria-label="Payment method">
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="InstaPay" required>
+              <span class="payment-card">
+                <span class="payment-card-icon" aria-hidden="true">iP</span>
+                <span>
+                  <strong>InstaPay</strong>
+                  <small data-i18n="payment_instapay_sub">Transfer to our InstaPay handle</small>
+                </span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentMethod" value="Mobile Wallet" required>
+              <span class="payment-card">
+                <span class="payment-card-icon" aria-hidden="true">₪</span>
+                <span>
+                  <strong data-i18n="payment_wallet">Mobile Wallet</strong>
+                  <small data-i18n="payment_wallet_sub">Send to our wallet number</small>
+                </span>
+              </span>
+            </label>
+          </div>
+          <div class="instapay-box" id="paymentDetailsBox">
+            <div class="instapay-row">
+              <span data-i18n="payment_details_label">Payment details</span>
+              <button type="button" class="copy-btn" data-copy-target="paymentDetailValue" data-i18n="copy">Copy</button>
+            </div>
+            <code id="paymentDetailValue">nalam@instapay</code>
+            <p class="instapay-note" id="paymentDetailNote" data-i18n="payment_instapay_note">Send the total, then share the receipt on WhatsApp. We confirm your production slot the same day.</p>
+          </div>
+          <span class="field-error" data-error-for="paymentMethod"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="flat-rate-badge" id="flatRateBadge">
+        <span><strong data-i18n="delivery_badge_strong">Flat-Rate Delivery:</strong> <span data-i18n="delivery_badge_text">Same 5,000 EGP fee whether you order 1 item or a full room.</span></span>
+      </div>
+      <div class="summary-rows">
+        <div class="summary-row"><span data-i18n="summary_items">Items</span><strong id="summaryItems">0 EGP</strong></div>
+        <div class="summary-row"><span data-i18n="summary_delivery">Delivery</span><strong id="summaryDelivery">0 EGP</strong></div>
+        <div class="summary-row" id="summarySurchargeRow" hidden><span data-i18n="summary_surcharge">Higher-floor surcharge</span><strong id="summarySurcharge">0 EGP</strong></div>
+        <div class="summary-row total"><span data-i18n="summary_total">Total</span><span id="summaryTotal">0 EGP</span></div>
+      </div>
+      <p class="checkout-note" id="deliveryPromiseNote" data-i18n="delivery_note">Flat-rate 5,000 EGP delivery &amp; professional installation across anywhere in Cairo &amp; Giza (up to 2nd floor) applies to any order size, whether single pieces or full rooms.</p>
+      <div class="checkout-success" id="checkoutSuccess" role="status"></div>
+      <button type="button" class="btn btn-wa drawer-cta" id="confirmOrderBtn" hidden>
+        <span data-i18n="checkout_confirm">Confirm Order &amp; Send via WhatsApp</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="secure-line" data-i18n="checkout_secure">Secure summary · payment confirmed by our team on WhatsApp</p>
+    </div>
+  </aside>
+
+  <div class="side-drawer-backdrop" id="wishlistBackdrop" data-close-wishlist></div>
+  <aside class="side-drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title-wrap">
+        <div class="drawer-eyebrow" data-i18n="wishlist_eyebrow">SAVED FOR LATER</div>
+        <h3 id="wishlistDrawerTitle" data-i18n="wishlist_title">Wishlist</h3>
+        <span class="drawer-head-meta" id="wishlistHeadMeta">0 saved pieces</span>
+      </div>
+      <button type="button" class="drawer-close" data-close-wishlist aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-scroll">
+      <div class="wishlist-items" id="wishlistItems"></div>
+      <div class="empty-state" id="wishlistEmptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">♡</div>
+        <h4 data-i18n="wishlist_empty_title">Nothing saved yet.</h4>
+        <p data-i18n="wishlist_empty_desc">Tap the heart on any piece to keep it here while you decide.</p>
+        <button type="button" class="btn btn-primary btn-sm" data-close-wishlist data-scroll-catalogue data-i18n="wishlist_empty_cta">Browse the collection</button>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <p class="checkout-note" data-i18n="wishlist_note">Saved pieces stay on this device. Add a piece to your cart whenever you are ready.</p>
+      <button type="button" class="btn btn-primary drawer-cta" data-close-wishlist data-scroll-catalogue data-i18n="wishlist_cta">Continue browsing</button>
+    </div>
+  </aside>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
